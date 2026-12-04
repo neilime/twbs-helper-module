@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
       - name: ⚙️ Setup PHP, with composer and extensions
-        uses: hoverkraft-tech/ci-github-php/actions/setup-php@63aed766521b3b3bff31c4d36f59b2916e90a361 # 2.0.3
+        uses: hoverkraft-tech/ci-github-php/actions/setup-php@9fc3d4e8925f8c6d87f1d46bd6b695ef75cb0f0a # 2.0.4
         with:
           ignore-plugins: "false"
         id: setup
@@ -54,7 +54,7 @@ jobs:
         with:
           persist-credentials: false
       - name: ⚙️ Setup PHP, with composer and extensions
-        uses: hoverkraft-tech/ci-github-php/actions/setup-php@63aed766521b3b3bff31c4d36f59b2916e90a361 # 2.0.3
+        uses: hoverkraft-tech/ci-github-php/actions/setup-php@9fc3d4e8925f8c6d87f1d46bd6b695ef75cb0f0a # 2.0.4
         with:
           ignore-plugins: "false"
         id: setup
@@ -91,7 +91,7 @@ jobs:
         with:
           artifact-ids: ${{ needs.generate-documentation.outputs.artifact-id }}
           path: ${{ needs.generate-documentation.outputs.artifact-path }}
-      - uses: hoverkraft-tech/ci-github-nodejs/actions/setup-node@191d7230d57982bfc11d57f68b005f386a6d7fbf # 3.1.1
+      - uses: hoverkraft-tech/ci-github-nodejs/actions/setup-node@64632ba90b771d20337b737d8b0ccee0cb7bae58 # 3.1.2
         id: setup-node
         with:
           working-directory: website
@@ -109,7 +109,7 @@ jobs:
           read -r -a run_script_command <<< "$RUN_SCRIPT_COMMAND"
           "${run_script_command[@]}" build
         working-directory: website
-      - uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@af0bdd6313bd49aaf4a8a7f0de005fb0db856b03 # 4.3.3
+      - uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
         if: inputs.publish
         with:
           branch: docs/update-website
