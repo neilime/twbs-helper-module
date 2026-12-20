@@ -2,6 +2,7 @@
   "files": {
     "includes": [
       "**",
+      "!!**/vendor",
       "!!tests/**/__snapshots__",
       "!!website/docs/phpdoc",
       "!!website/docs/usage/*/_category_.json"

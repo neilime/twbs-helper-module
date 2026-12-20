@@ -7,7 +7,10 @@
 /.dockerignore export-ignore
 /.gitattributes export-ignore
 /.gitignore export-ignore
+/.markdownlintignore export-ignore
 /.nvmrc export-ignore
+/.prettierignore export-ignore
+/.textlintignore export-ignore
 /Dockerfile export-ignore
 /Makefile export-ignore
 /phpcs.xml export-ignore
