@@ -58,20 +58,6 @@ updates:
         patterns:
           - "*"
 
-  - package-ecosystem: "docker"
-    cooldown:
-      default-days: 7
-    open-pull-requests-limit: 20
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: friday
-      time: "04:00"
-    groups:
-      docker-dependencies:
-        patterns:
-          - "*"
-
   - package-ecosystem: github-actions
     cooldown:
       default-days: 7

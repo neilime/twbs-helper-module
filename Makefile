@@ -23,7 +23,7 @@ build-php: ## Build PHP image from the Composer constraint, or PHP_VERSION overr
 		version=$$(docker run --rm --volume "$(CURDIR):/project:ro" "$$resolver"); \
 	fi; \
 	echo "Build PHP $$version"; \
-	DOCKER_BUILDKIT=1 docker build -t "${IMAGE}" --build-arg "VERSION=$$version" --build-arg "UID=${UID}" --build-arg "GID=${GID}" .
+	DOCKER_BUILDKIT=1 docker build -t "${IMAGE}" --build-arg "PHP_TAG=$$version-cli-trixie" --build-arg "UID=${UID}" --build-arg "GID=${GID}" .
 
 install: ## Install PHP dependencies
 	rm -f composer.lock

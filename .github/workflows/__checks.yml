@@ -19,21 +19,13 @@ permissions: {}
 jobs:
   lint:
     name: Repository quality
-    uses: hoverkraft-tech/ci-github-common/.github/workflows/linter.yml@8a59f38999bcf4993b2edcaa43522d5d3d39078f # 7.0.2
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/linter.yml@8e9da94ad402d7690ac77ba5dd505ee7a258ddc4 # PR #725 (unreleased)
     permissions:
       actions: read
       contents: read
       packages: read
       security-events: write
       statuses: write
-    with:
-      # PHP CI installs Composer dependencies and runs lint on the supported PHP version.
-      linter-env: |-
-        VALIDATE_PHP_BUILTIN=false
-        VALIDATE_PHP_PHPCS=false
-        VALIDATE_PHP_PHPSTAN=false
-        VALIDATE_PHP_PSALM=false
-        FILTER_REGEX_EXCLUDE=(^|/)(website/docs/(phpdoc|usage/[^/]+)|tests/TestSuite/Documentation/.*/__snapshots__)/
 
   php:
     uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@5dd5263d33a291efc84282e9d259ea1327bb6e06 # PR #34 (unreleased)
