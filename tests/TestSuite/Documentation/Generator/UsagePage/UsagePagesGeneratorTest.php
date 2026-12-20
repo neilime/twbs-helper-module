@@ -4,46 +4,41 @@ namespace TestSuite\Documentation\Generator\UsagePage;
 
 use Documentation\Generator\Configuration;
 use Documentation\Generator\FileSystem\File;
-use Documentation\Generator\UsagePagesGenerator;
+use Documentation\Generator\UsagePage\UsagePagesGenerator;
+use Documentation\Test\Config;
+use LogicException;
 use PHPUnit\Framework\TestCase;
-use MockObject;
+use RuntimeException;
 
 class UsagePagesGeneratorTest extends TestCase
 {
-    /**
-     * @var MockObject
-     */
-    protected $file;
-
-    /**
-     * @var UsagePagesGenerator
-     */
-    protected $usagePagesGenerator;
-
-    protected function setUp(): void
+    public function testGenerateThrowsAnErrorWhenUsageDirPathDoesNotExist(): void
     {
-        $this->file = $this->createMock(File::class);
-        $configuration = new Configuration(
-            '/tmp/test-dir',
-            '/tmp/test-dir/tests',
-            'x.x',
-            2,
-            $this->file
-        );
+        $configuration = new Configuration('/missing', '/missing/tests', 'x.x', 2, $this->createStub(File::class));
+        $generator = new UsagePagesGenerator($configuration, []);
 
-        $testConfigs = [];
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('Usage dir path "/missing/website/docs/usage" does not exist');
 
-        $this->usagePagesGenerator = new \Documentation\Generator\UsagePage\UsagePagesGenerator(
-            $configuration,
-            $testConfigs
-        );
+        $generator->generate();
     }
 
-    public function testGenerateThrowsAnErrorWhenUsageDirPathDoesNotExist()
+    public function testGenerationFailureIdentifiesTheSectionAndPreservesTheCause(): void
     {
-        $this->expectExceptionMessage(
-            "Usage dir path \"/tmp/test-dir/website/docs/usage\" does not exist"
-        );
-        $this->usagePagesGenerator->generate('test');
+        $cause = new RuntimeException('Cannot read the page');
+        $file = $this->createStub(File::class);
+        $file->method('dirExists')->willReturn(true);
+        $file->method('fileExists')->willThrowException($cause);
+        $root = dirname(__DIR__, 5);
+        $configuration = new Configuration($root, $root . '/tests', 'x.x', 2, $file);
+        $generator = new UsagePagesGenerator($configuration, [Config::fromArray(['title' => 'Forms'])]);
+
+        try {
+            $generator->generate();
+            self::fail('Expected page generation to fail');
+        } catch (LogicException $exception) {
+            self::assertStringContainsString('"Forms"', $exception->getMessage());
+            self::assertSame($cause, $exception->getPrevious());
+        }
     }
 }
