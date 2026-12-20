@@ -1,0 +1,13 @@
+# PHP CI checks the module at level 5 with the Laminas extension.
+# The standalone analyzer checks the tests and development scripts.
+parameters:
+    level: 1
+    scanFiles:
+        - ../../scripts/transformPhpdocForDocusaurus.php
+    scanDirectories:
+        - ../../tools/vendor/rector/rector/src
+    excludePaths:
+        analyse:
+            - ../../src
+            - ../../config
+            - ../../Module.php

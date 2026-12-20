@@ -19,13 +19,16 @@ permissions: {}
 jobs:
   lint:
     name: Repository quality
-    uses: hoverkraft-tech/ci-github-common/.github/workflows/linter.yml@8e9da94ad402d7690ac77ba5dd505ee7a258ddc4 # PR #725 (unreleased)
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/linter.yml@8a59f38999bcf4993b2edcaa43522d5d3d39078f # 7.0.2
     permissions:
       actions: read
       contents: read
       packages: read
       security-events: write
       statuses: write
+    with:
+      # A module-only diff leaves the standalone PHPStan check without test or script files.
+      lint-all: true
 
   php:
     uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@5dd5263d33a291efc84282e9d259ea1327bb6e06 # PR #34 (unreleased)
