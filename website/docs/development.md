@@ -19,6 +19,11 @@ automatically tests every compatible stable minor.
 make setup
 ```
 
+Renovate checks the Dockerfile on Fridays and on manual runs. It tracks the
+PHP and Composer images, Debian packages and PCOV. The Dockerfile's default
+PHP tag receives patch updates. When extending PHP support, update that tag
+alongside the Composer constraint. Dependabot manages the other ecosystems.
+
 ## Running tests
 
 ```sh
@@ -28,6 +33,8 @@ make test
 ## Fix code linting
 
 Repository checks run Super-Linter, CodeQL for GitHub Actions and action pinning.
+Shared Super-Linter settings live in `.github/super-linter.env`. PHPUnit checks
+the HTML snapshots and CI rebuilds the generated documentation.
 PHP CI runs PHP CS Fixer, Rector and PHPStan on the highest compatible PHP
 version. Run `make lint` to check PHP locally. Run the following to apply fixes.
 
