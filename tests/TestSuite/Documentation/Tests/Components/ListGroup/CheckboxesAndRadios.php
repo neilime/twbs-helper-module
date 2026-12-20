@@ -13,9 +13,6 @@ return [
                 'Second checkbox' => [
                     'checkbox' => ['attributes' => ['aria-label' => '...']],
                 ],
-                'First checkbox' => [
-                    'checkbox' => ['attributes' => ['aria-label' => '...']],
-                ],
                 'Third checkbox' => [
                     'checkbox' => ['attributes' => ['aria-label' => '...']],
                 ],
@@ -33,9 +30,6 @@ return [
                     'checkbox' => ['label' => true],
                 ],
                 'Second checkbox' => [
-                    'checkbox' => ['label' => true],
-                ],
-                'First checkbox' => [
                     'checkbox' => ['label' => true],
                 ],
                 'Third checkbox' => [

@@ -26,8 +26,10 @@ class UsagePageGenerator
      */
     private $usagePageContent = '';
 
-    public function __construct(private readonly Configuration $configuration, private readonly Config $documentationTestConfig)
-    {
+    public function __construct(
+        private readonly Configuration $configuration,
+        private readonly Config $documentationTestConfig
+    ) {
     }
 
     public function generate()
@@ -40,7 +42,6 @@ class UsagePageGenerator
         $pagePath = $usagePageFileGenerator->getPagePathInfo()->pagePath;
 
         if ($pagePath) {
-
             $file = $this->configuration->getFile();
 
             foreach ($this->printers as $printerClass) {

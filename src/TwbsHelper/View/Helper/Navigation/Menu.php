@@ -259,15 +259,27 @@ class Menu extends \Laminas\View\Helper\Navigation\Menu
     {
         $count = 1;
         while ($count) {
-            $content = preg_replace('/(<)ul([^>]*>[\s\S]*<\/)ul([^>]*>)/imU', '$1nav$2nav$3', (string) $content, -1, $count);
+            $content = preg_replace(
+                '/(<)ul([^>]*>[\s\S]*<\/)ul([^>]*>)/imU',
+                '$1nav$2nav$3',
+                (string) $content,
+                -1,
+                $count
+            );
         }
 
         $count = 1;
         while ($count) {
-            $content = preg_replace_callback('/(<li[^>]*>\s*)(\S(.*\S)?)(\s*<\/li[^>]*>)/ismU', fn ($matches) => implode(PHP_EOL, array_map(fn ($line) => preg_replace('/^    /', '', (string) $line), explode(
-                PHP_EOL,
-                (string) $matches[2]
-            ))), (string) $content, -1, $count);
+            $content = preg_replace_callback(
+                '/(<li[^>]*>\s*)(\S(.*\S)?)(\s*<\/li[^>]*>)/ismU',
+                fn ($matches) => implode(PHP_EOL, array_map(
+                    fn ($line) => preg_replace('/^    /', '', (string) $line),
+                    explode(PHP_EOL, (string) $matches[2])
+                )),
+                (string) $content,
+                -1,
+                $count
+            );
         }
 
         return $content;

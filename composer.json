@@ -58,7 +58,7 @@
     "test:update-snapshot": "@test -d --update-snapshots",
     "generate-phpdoc": [
       "tools/vendor/bin/phpdoc run -d ./src -t ./website/docs/phpdoc --template=\"tools/vendor/saggre/phpdocumentor-markdown/themes/markdown\" --cache-folder=\"./tools/cache/phpdoc\" -s template.markdown.markdownFlavour=github",
-      "php scripts/transformPhpdocForDocusaurus.php"
+      "php scripts/preparePhpdoc.php"
     ],
     "generate-docs": "php scripts/generateDocumentation.php",
     "generate-snapshot": "php scripts/generateSnapshot.php",

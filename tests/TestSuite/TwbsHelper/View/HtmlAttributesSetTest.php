@@ -58,7 +58,6 @@ class HtmlAttributesSetTest extends TestCase
             [
                 'aria-controls' => 'multiCollapseExample1 multiCollapseExample2',
                 'aria-expanded' => 'false',
-                'data-bs-target' => '#multiCollapseExample1',
                 'data-bs-target' => '.multi-collapse',
                 'data-bs-toggle' => 'collapse',
             ],

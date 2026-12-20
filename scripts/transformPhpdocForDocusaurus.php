@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * Transforms generated phpDocumentor Markdown files so they can be consumed by Docusaurus (MDX).
  *
@@ -16,33 +14,7 @@ declare(strict_types=1);
  *   Always transforms: website/docs/phpdoc
  */
 
-const EXIT_OK = 0;
-
-$rootDir = realpath(__DIR__ . '/..');
-if ($rootDir === false) {
-    fwrite(STDERR, "Unable to resolve project root\n");
-    exit(1);
-}
-
-
-$docsDirAbsolute = $rootDir . '/website/docs/phpdoc';
-
-$docsDirReal = realpath($docsDirAbsolute);
-if ($docsDirReal === false || !is_dir($docsDirReal)) {
-    fwrite(STDERR, "Directory not found: {$docsDirAbsolute}\n");
-    exit(1);
-}
-
-[$changed, $scanned] = transformDirectory($docsDirReal);
-
-[$renamed, $linksUpdated] = renameHomeToIndexAndUpdateLinks($docsDirReal);
-
-$mode = 'WRITE';
-fwrite(
-    STDOUT,
-    "[transform-phpdoc] Mode={$mode} Scanned={$scanned} Changed={$changed} Renamed={$renamed} LinksUpdated={$linksUpdated} Dir={$docsDirReal}\n"
-);
-exit(EXIT_OK);
+declare(strict_types=1);
 
 /**
  * @return array{0:int,1:int} changed, scanned

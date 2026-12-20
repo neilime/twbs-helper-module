@@ -11,7 +11,7 @@ use LogicException;
 abstract class AbstractViewHelperTestCase extends TestCase
 {
     /**
-     * @var AbstractHtmlElement
+     * @var string|AbstractHtmlElement
      */
     protected $helper;
 

@@ -6,12 +6,12 @@ use Documentation\Generator\BootstrapVersionResolver;
 use Documentation\Generator\FileSystem\File;
 use PHPUnit\Framework\TestCase;
 use LogicException;
-use MockObject;
+use PHPUnit\Framework\MockObject\MockObject;
 
 class BootstrapVersionResolverTest extends TestCase
 {
     /**
-     * @var MockObject
+     * @var File&MockObject
      */
     protected $file;
 

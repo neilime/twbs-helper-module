@@ -6,12 +6,12 @@ use Documentation\Generator\Configuration;
 use Documentation\Generator\FileSystem\File;
 use Documentation\Generator\HomePageGenerator;
 use PHPUnit\Framework\TestCase;
-use MockObject;
+use PHPUnit\Framework\MockObject\MockObject;
 
 class HomePageGeneratorTest extends TestCase
 {
     /**
-     * @var MockObject
+     * @var File&MockObject
      */
     protected $file;
 

@@ -2,16 +2,9 @@
 
 namespace TestSuite\TwbsHelper\View\Helper;
 
+use ReflectionMethod;
 use TestSuite\TwbsHelper\AbstractViewHelperTestCase;
 use TwbsHelper\View\Helper\HtmlElement;
-
-final class HtmlElementProxy extends HtmlElement
-{
-    public function removeIndentationProxy(string $content): string
-    {
-        return $this->removeIndentation($content);
-    }
-}
 
 class HtmlElementTest extends AbstractViewHelperTestCase
 {
@@ -98,12 +91,11 @@ class HtmlElementTest extends AbstractViewHelperTestCase
 
     public function testRemoveIndentationRemovesLeadingWhitespaceFromEachLine()
     {
-        $helper = new HtmlElementProxy();
-        $helper->setView($this->helper->getView());
+        $removeIndentation = new ReflectionMethod($this->helper, 'removeIndentation');
 
         $this->assertSame(
             '<div>' . PHP_EOL . 'content' . PHP_EOL . '</div>',
-            $helper->removeIndentationProxy("    <div>\n        content\n    </div>")
+            $removeIndentation->invoke($this->helper, "    <div>\n        content\n    </div>")
         );
     }
 }

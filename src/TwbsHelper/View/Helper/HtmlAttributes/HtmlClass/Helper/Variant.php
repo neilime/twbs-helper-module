@@ -99,7 +99,10 @@ class Variant extends AbstractHelper
                 static::$optionName,
                 $option,
                 implode(',', static::$allowedOptions),
-                implode(',', array_map(fn ($allowedOption) => $this->getHtmlClassHelper()->getPrefixedClass($allowedOption, $allowedVariantPrefix), static::$allowedOptions)),
+                implode(',', array_map(
+                    fn ($option) => $this->getHtmlClassHelper()->getPrefixedClass($option, $allowedVariantPrefix),
+                    static::$allowedOptions
+                )),
             ));
         }
 

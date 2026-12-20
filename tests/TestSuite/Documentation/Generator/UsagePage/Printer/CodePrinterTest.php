@@ -8,14 +8,14 @@ use Documentation\Generator\UsagePage\Printer\CodePrinter;
 use Documentation\Test\Config;
 use PHPUnit\Framework\TestCase;
 use Spatie\Snapshots\MatchesSnapshots;
-use MockObject;
+use PHPUnit\Framework\MockObject\MockObject;
 
 class CodePrinterTest extends TestCase
 {
     use MatchesSnapshots;
 
     /**
-     * @var MockObject
+     * @var File&MockObject
      */
     protected $file;
 

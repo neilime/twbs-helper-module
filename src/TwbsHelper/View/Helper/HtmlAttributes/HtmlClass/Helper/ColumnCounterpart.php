@@ -24,7 +24,8 @@ class ColumnCounterpart extends Column
             return parent::getClassesFromOption($matches[1], $prefix);
         }
 
-        if (preg_match('/^(' . implode('|', static::$allowedOptions) . ')-([1-9]|1[0-2])$/', (string) $column, $matches)) {
+        $pattern = '/^(' . implode('|', static::$allowedOptions) . ')-([1-9]|1[0-2])$/';
+        if (preg_match($pattern, (string) $column, $matches)) {
             return parent::getClassesFromOption(
                 $matches[1] . '-' . (12 - (int) $matches[2]),
                 $prefix

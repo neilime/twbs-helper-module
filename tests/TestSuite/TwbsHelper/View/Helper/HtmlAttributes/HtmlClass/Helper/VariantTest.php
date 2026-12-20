@@ -2,6 +2,7 @@
 
 namespace TestSuite\TwbsHelper\View\Helper\HtmlAttributes\HtmlClass\Helper;
 
+use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use TwbsHelper\View\Helper\HtmlAttributes\HtmlClass;
 use TwbsHelper\View\Helper\HtmlAttributes\HtmlClass\Helper\Variant;
@@ -23,6 +24,14 @@ class VariantTest extends TestCase
     public function testGetClassesFromOption()
     {
         $this->assertEquals(['btn-light'], $this->helper->getClassesFromOption('light', 'btn'));
+    }
+
+    public function testInvalidVariantListsTheAllowedPrefixedValues(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('outline-primary,outline-secondary');
+
+        $this->helper->getClassesFromOption('outline-unknown', 'btn', 'outline');
     }
 
     public function testClassesIncludeVariantReturnsTrueWhenClassesHadAVariantClass()

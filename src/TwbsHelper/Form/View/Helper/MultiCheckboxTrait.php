@@ -47,7 +47,6 @@ trait MultiCheckboxTrait
         $content = '';
 
         foreach (explode(self::$TMP_SEPARATOR, $tmpContent) as $optionContent) {
-
             // Retrieve input content
             if (preg_match('/(<label[^>]*>.*)(<input[^>]+>)(.*<\/label[^>]*>)/', $optionContent, $matches)) {
                 $extraOptionContent = trim(str_replace($matches[0], '', $optionContent));
