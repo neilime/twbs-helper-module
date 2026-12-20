@@ -78,13 +78,7 @@
       "@phpstan",
       "@test",
       "@generate-docs"
-    ],
-    "lint:ci": [
-      "@php-cs-fixer",
-      "@rector",
-      "@phpstan --error-format=github"
-    ],
-    "test:ci": "@test --log-junit=junit.xml --coverage-clover=clover.xml"
+    ]
   },
   "config": {
     "optimize-autoloader": true,

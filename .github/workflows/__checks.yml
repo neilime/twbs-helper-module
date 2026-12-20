@@ -1,0 +1,38 @@
+name: Internal - CI checks
+on:
+  workflow_call:
+    inputs:
+      publish:
+        default: false
+        type: boolean
+    outputs:
+      job-results:
+        description: Results of all checks for reporting and the final CI gate.
+        value: ${{ toJSON(jobs) }}
+      website-artifact-id:
+        description: The uploaded website build artifact ID
+        value: ${{ jobs.build-website.outputs.artifact-id }}
+      website-artifact-path:
+        description: The uploaded website build artifact path
+        value: ${{ jobs.build-website.outputs.artifact-path }}
+permissions: {}
+jobs:
+  php:
+    uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@5dd5263d33a291efc84282e9d259ea1327bb6e06 # PR #34 (unreleased)
+    permissions:
+      actions: read
+      contents: read
+    with:
+      ignore-plugins: false
+      package: |
+        {
+          "tests": "php <<'PHP'\n<?php\nrequire 'vendor/autoload.php';\n$config = (new TwbsHelper\\ConfigProvider())();\nif (empty($config['view_helpers']) || empty($config['view_manager']['template_map'])) {\n    throw new RuntimeException('The installed module must include its configuration and templates.');\n}\nforeach ($config['view_manager']['template_map'] as $directory) {\n    if (!is_file($directory)) {\n        throw new RuntimeException('Missing packaged template file.');\n    }\n}\nPHP"
+        }
+  build-website:
+    name: Build website
+    uses: $/.github/workflows/__build-website.yml
+    permissions:
+      contents: write
+      pull-requests: write
+    with:
+      publish: ${{ inputs.publish }}
