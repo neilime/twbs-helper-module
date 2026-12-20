@@ -1,0 +1,10 @@
+{
+  "threshold": 5,
+  "minTokens": 100,
+  "minLines": 10,
+  "ignore": [
+    "**/__snapshots__/**",
+    "**/website/docs/phpdoc/**",
+    "**/website/docs/usage/*/**"
+  ]
+}

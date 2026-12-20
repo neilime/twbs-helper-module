@@ -13,7 +13,7 @@ class Container extends AbstractHtmlElement
      * @param string  $content    The content of the abbreviation
      * @param bool|string  $container  The type of container
      * @param iterable   $attributes Html attributes of the "<abbr>" element
-     * @param bool    $escape     True espace html content '$content'. Default True
+     * @param bool    $escape     Escape HTML in $content. Defaults to true.
      * @return string The container XHTML.
      */
     public function __invoke(

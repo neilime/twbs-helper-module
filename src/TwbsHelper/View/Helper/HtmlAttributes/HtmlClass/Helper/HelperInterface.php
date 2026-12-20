@@ -7,7 +7,7 @@ use TwbsHelper\View\Helper\HtmlAttributes\HtmlClass;
 interface HelperInterface
 {
     /**
-     * Retrieve the expected html classes releated to the given option
+     * Retrieve the expected HTML classes related to the given option
      * @return array the list of expected classes
      */
     public function getClassesFromOption(...$options): array;

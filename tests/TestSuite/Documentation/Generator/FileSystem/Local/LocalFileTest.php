@@ -7,7 +7,7 @@ use PHPUnit\Framework\TestCase;
 use org\bovigo\vfs\vfsStream;
 use org\bovigo\vfs\vfsStreamDirectory;
 
-class FileTest extends TestCase
+class LocalFileTest extends TestCase
 {
     /**
      * @var File

@@ -17,7 +17,7 @@ class Figure extends AbstractHtmlElement
      * @param array $attributes Html attributes of the "<figure>" element. Default : empty
      * @param array $imageOptionsAndAttributes \TwbsHelper\View\Helper\Image options and attributes. Default : empty
      * @param array $captionAttributes Html attributes of the "<figcaption>" (caption) element. Default : empty
-     * @param boolean $escape True espace html caption '$caption'. Default True
+     * @param boolean $escape Escape HTML in $caption. Defaults to true.
      * @return string The figure XHTML.
      * @throws InvalidArgumentException
      */

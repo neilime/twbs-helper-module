@@ -4,14 +4,8 @@ on:
   push:
     branches:
       - main
+  # Manual runs compare the selected branch or tag with its parent commit.
   workflow_dispatch:
-    inputs:
-      manual-commit-ref:
-        description: "The SHA of the commit to get the diff for"
-        required: true
-      manual-base-ref:
-        description: "By default, the commit entered above is compared to the one directly before it; to go back further, enter an earlier SHA here"
-        required: false
 
 permissions: {}
 
@@ -22,5 +16,4 @@ jobs:
       contents: read
       issues: write
     with:
-      manual-commit-ref: ${{ inputs.manual-commit-ref }}
-      manual-base-ref: ${{ inputs.manual-base-ref }}
+      manual-commit-ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || '' }}

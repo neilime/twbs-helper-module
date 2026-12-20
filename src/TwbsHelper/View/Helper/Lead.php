@@ -12,7 +12,7 @@ class Lead extends AbstractHtmlElement
      *
      * @param string  $content    The content of the lead
      * @param iterable   $attributes Html attributes of the "<abbr>" element
-     * @param bool $escape     True espace html content '$content'. Default True
+     * @param bool $escape     Escape HTML in $content. Defaults to true.
      * @return string The abbreviation XHTML.
      */
     public function __invoke(

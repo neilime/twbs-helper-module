@@ -15,7 +15,7 @@ class Abbreviation extends AbstractHtmlElement
      * @param bool $initialism True set the class 'initialism' to an abbreviation for a slightly smaller font-size.
      * Default : false
      * @param array   $attributes Html attributes of the "<abbr>" element
-     * @param bool $escape     True espace html content '$content'. Default True
+     * @param bool $escape     Escape HTML in $content. Defaults to true.
      * @return string The abbreviation XHTML.
      */
     public function __invoke(

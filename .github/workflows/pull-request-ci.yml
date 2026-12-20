@@ -20,7 +20,9 @@ jobs:
     permissions:
       actions: read
       contents: write
+      packages: read
       pull-requests: write
       code-quality: write
       id-token: write
       security-events: write
+      statuses: write

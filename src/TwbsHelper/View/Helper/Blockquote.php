@@ -21,7 +21,7 @@ class Blockquote extends AbstractHtmlElement
      * @param  array   $attributes        Html attributes of the "<blockquote>" element. Default : empty
      * @param  array   $contentAttributes Html attributes of the "<p>" (content) element. Default : empty
      * @param  array   $footerAttributes  Html attributes of the "<footer>" (footer) element. Default : empty
-     * @param  boolean $escape            True espace html content '$content'. Default True
+     * @param  boolean $escape            Escape HTML in $content. Defaults to true.
      * @return string The blockquote XHTML.
      */
     public function __invoke(

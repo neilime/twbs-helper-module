@@ -35,7 +35,7 @@ class Carousel extends AbstractHtmlElement
      *
      * @param array $slides    The slides of the carousel
      * @param array  $optionsAndAttributes Html attributes of the "<div>" element
-     * @param boolean $escape     True espace html content. Default True
+     * @param boolean $escape     Escape HTML content. Defaults to true.
      * @return string The carousel XHTML.
      */
     public function __invoke(

@@ -49,7 +49,7 @@ class Card extends AbstractHtmlElement
      *
      * @param  string  $content     The content of the alert
      * @param  iterable   $optionsAndAttributes  Html attributes of the "<div>" element
-     * @param  boolean $escape      True espace html content '$content'. Default True
+     * @param  boolean $escape      Escape HTML in $content. Defaults to true.
      * @return string The card XHTML.
      */
     public function __invoke(

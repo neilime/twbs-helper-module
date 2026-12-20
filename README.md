@@ -1,10 +1,12 @@
+# TwbsHelper
+
 <p align="center">
   <a href="https://github.com/neilime/twbs-helper-module" target="_blank">
-    <img src="https://repository-images.githubusercontent.com/80362393/425f1180-7115-11ea-96d4-75646c99df22" width="600" />
+    <img src="https://repository-images.githubusercontent.com/80362393/425f1180-7115-11ea-96d4-75646c99df22" width="600" alt="TwbsHelper" />
   </a>
 </p>
 
-[![Continuous integration](https://github.com/neilime/twbs-helper-module/workflows/Continuous%20integration/badge.svg)](https://github.com/neilime/twbs-helper-module/actions?query=workflow%3A%22Continuous+integration%22)
+[![Continuous integration](https://github.com/neilime/twbs-helper-module/actions/workflows/main-ci.yml/badge.svg)](https://github.com/neilime/twbs-helper-module/actions/workflows/main-ci.yml)
 [![Coverage Status](https://codecov.io/gh/neilime/twbs-helper-module/branch/main/graph/badge.svg)](https://codecov.io/gh/neilime/twbs-helper-module)
 [![Latest Stable Version](https://poser.pugx.org/neilime/twbs-helper-module/v/stable)](https://packagist.org/packages/neilime/twbs-helper-module)
 [![Total Downloads](https://poser.pugx.org/neilime/twbs-helper-module/downloads)](https://packagist.org/packages/neilime/twbs-helper-module)
@@ -42,9 +44,9 @@
 
 👤 **[ESCEMI](https://www.escemi.com)**
 
-- Website: https://www.escemi.com
-- Sponsor: https://github.com/sponsors/neilime
-- Github: [@escemi-tech](https://github.com/escemi-tech)
+- [ESCEMI site](https://www.escemi.com)
+- [Sponsor the project](https://github.com/sponsors/neilime)
+- GitHub: [@escemi-tech](https://github.com/escemi-tech)
 - LinkedIn: [@escemi](https://www.linkedin.com/company/escemi)
 
 ## 📝 License

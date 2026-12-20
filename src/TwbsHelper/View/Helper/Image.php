@@ -35,7 +35,7 @@ class Image extends AbstractHtmlElement
      *     - boolean rounded: rounded image
      *     - boolean figure: figure image
      *     - [srcset => type] sources: list of sources for <picture element>
-     * @param  boolean $escape   True espace html content '$content'. Default True
+     * @param  boolean $escape   Escape HTML in $content. Defaults to true.
      *
      * @return string The image XHTML.
      * @throws InvalidArgumentException

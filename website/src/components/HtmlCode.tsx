@@ -1,4 +1,4 @@
-import React, { FunctionComponent, ReactNode } from "react";
+import type { FunctionComponent, ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import AutoResizeFrame from "./AutoResizeFrame";
 

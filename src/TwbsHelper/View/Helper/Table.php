@@ -48,7 +48,7 @@ class Table extends AbstractHtmlElement
      * @param array $rows table rows
      * @param array $attributes html attributes of the "<table>" element.
      *   Default : empty
-     * @param bool $escape true espace html content of cells. Default True
+     * @param bool $escape Escape HTML in cells. Defaults to true.
      * @return string The table XHTML.
      * @throws InvalidArgumentException
      */
@@ -136,7 +136,7 @@ class Table extends AbstractHtmlElement
      * Generate table rows elements
      *
      * @param array $rows the array of rows.
-     * @param bool $escape true espace html content of cells. Default True
+     * @param bool $escape Escape HTML in cells. Defaults to true.
      * @return string The rows XHTML.
      * @throws InvalidArgumentException
      */
@@ -257,7 +257,7 @@ class Table extends AbstractHtmlElement
      * @param string $groupType the row group type to be rendered.
      * Can be TABLE_HEAD, TABLE_BODY or TABLE_FOOTER
      * @param array $groupRows the rows to be rendered
-     * @param bool $escape true espace html content of cells. Default True
+     * @param bool $escape Escape HTML in cells. Defaults to true.
      * @return string The grouped rows XHTML.
      * @throws InvalidArgumentException
      */
@@ -354,7 +354,7 @@ class Table extends AbstractHtmlElement
      * @param array $row the array of cells.
      * @param string $defaultCellType the default cell element
      * (th or td) to be used
-     * @param boolean $escape true espace html content of cells. Default True
+     * @param boolean $escape Escape HTML in cells. Defaults to true.
      * @return string The row XHTML.
      */
     protected function renderTableRow(
@@ -435,7 +435,7 @@ class Table extends AbstractHtmlElement
      * @param string|null $defaultCellType the default cell element
      * (th or td) to be used
      * @param boolean $isFirstCol weither the given cell is the first cell in the row
-     * @param boolean $escape true espace html content of cells. Default True
+     * @param boolean $escape Escape HTML in cells. Defaults to true.
      * @return string The cell XHTML.
      * @throws InvalidArgumentException
      */

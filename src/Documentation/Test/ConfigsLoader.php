@@ -49,7 +49,7 @@ class ConfigsLoader
     {
         if (false === ($testsConfig = include $filePath)) {
             throw new LogicException(sprintf(
-                'An error occured while including documentation test config file "%s"',
+                'An error occurred while including documentation test config file "%s"',
                 $filePath
             ));
         }

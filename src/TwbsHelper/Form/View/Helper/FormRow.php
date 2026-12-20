@@ -161,12 +161,12 @@ class FormRow extends \Laminas\Form\View\Helper\FormRow
         $shouldDefaultRowSpacingClass = !($element->getOption('row_spacing_class') === false);
 
         // Column
-        $colum = $element->getOption('column');
-        if ($colum) {
+        $column = $element->getOption('column');
+        if ($column) {
             if ($this->elementIsLayout($element, Form::LAYOUT_HORIZONTAL)) {
                 $rowClasses[] = 'row';
             } else {
-                $columnClasses = $this->getView()->plugin('htmlClass')->plugin('column')->getClassesFromOption($colum);
+                $columnClasses = $this->getView()->plugin('htmlClass')->plugin('column')->getClassesFromOption($column);
 
                 $rowClasses = array_merge($rowClasses, $columnClasses);
 

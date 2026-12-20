@@ -29,7 +29,7 @@ class UsagePagesGenerator
                 $this->parseTestsConfig($testConfig);
             } catch (Exception $exception) {
                 throw new LogicException(
-                    'An error occured while parsing test config "' . $testConfig->title . '"',
+                    'An error occurred while parsing test config "' . $testConfig->title . '"',
                     $exception->getCode(),
                     $exception
                 );

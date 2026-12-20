@@ -61,7 +61,7 @@ class Bootstrap
         $applicationConfig = include $applicationConfigPath;
         if (false === $applicationConfig) {
             throw new LogicException(sprintf(
-                'An error occured while including application configuration file "%"',
+                'An error occurred while including application configuration file "%s"',
                 $applicationConfigPath
             ));
         }
@@ -281,7 +281,7 @@ if (!file_exists($composerAutoloadPath = __DIR__ . '/../vendor/autoload.php')) {
 }
 if (false === (include $composerAutoloadPath)) {
     throw new LogicException(sprintf(
-        'An error occured while including composer autoload file "%s"',
+        'An error occurred while including composer autoload file "%s"',
         $composerAutoloadPath
     ));
 }
