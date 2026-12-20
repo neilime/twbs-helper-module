@@ -4,14 +4,14 @@
     errorLevel="8"
     ensureOverrideAttribute="false"
     autoloader="../../tools/vendor/autoload.php">
-    <!-- Complement the Laminas-aware PHP CI job by checking tests and scripts. -->
+    <!-- PHP CI analyzes src with the Laminas extension. -->
     <projectFiles>
+        <file name="../../Module.php" />
+        <directory name="../../config" />
         <directory name="../../tests" />
         <directory name="../../scripts" />
         <ignoreFiles>
             <directory name="../../src" />
-            <directory name="../../config" />
-            <file name="../../Module.php" />
         </ignoreFiles>
     </projectFiles>
 </psalm>

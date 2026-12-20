@@ -39,7 +39,7 @@ jobs:
       ignore-plugins: false
       package: |
         {
-          "tests": "php <<'PHP'\n<?php\nrequire 'vendor/autoload.php';\n$config = (new TwbsHelper\\ConfigProvider())();\nif (empty($config['view_helpers']) || empty($config['view_manager']['template_map'])) {\n    throw new RuntimeException('The installed module must include its configuration and templates.');\n}\nforeach ($config['view_manager']['template_map'] as $directory) {\n    if (!is_file($directory)) {\n        throw new RuntimeException('Missing packaged template file.');\n    }\n}\nPHP"
+          "tests": "php <<'PHP'\n<?php\nrequire getenv('PACKAGE_INSTALL_PATH') . '/Module.php';\nrequire 'vendor/autoload.php';\n$config = (new TwbsHelper\\Module())->getConfig();\nif (empty($config['view_helpers']) || empty($config['view_manager']['template_map'])) {\n    throw new RuntimeException('The installed module must include its configuration and templates.');\n}\nforeach ($config['view_manager']['template_map'] as $directory) {\n    if (!is_file($directory)) {\n        throw new RuntimeException('Missing packaged template file.');\n    }\n}\nPHP"
         }
   build-website:
     name: Build website

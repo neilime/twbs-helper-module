@@ -1,5 +1,5 @@
-# PHP CI checks the module at level 5 with the Laminas extension.
-# The standalone analyzer checks the tests and development scripts.
+# PHP CI checks src at level 5 with the Laminas extension.
+# The standalone analyzer checks the module entry point, configuration, tests and scripts.
 parameters:
     level: 1
     scanFiles:
@@ -9,5 +9,3 @@ parameters:
     excludePaths:
         analyse:
             - ../../src
-            - ../../config
-            - ../../Module.php

@@ -60,7 +60,6 @@ return [
             'htmlClass'           => \TwbsHelper\View\Helper\HtmlAttributes\HtmlClass::class,
             'htmlList'            => \TwbsHelper\View\Helper\HtmlList::class,
             'image'               => \TwbsHelper\View\Helper\Image::class,
-            'jumbotron'           => \TwbsHelper\View\Helper\Jumbotron::class,
             'lead'                => \TwbsHelper\View\Helper\Lead::class,
             'listGroup'           => \TwbsHelper\View\Helper\ListGroup::class,
             'modal'               => \TwbsHelper\View\Helper\Modal::class,

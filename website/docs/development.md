@@ -39,8 +39,9 @@ files. HTMLHint checks Bootstrap fragments and PHPUnit verifies the snapshots.
 
 PHP CI runs PHP CS Fixer, Rector and PHPStan on the highest compatible PHP
 version. It checks `src/` at level 5 with the Laminas extension. The standalone
-PHPStan and Psalm checks cover tests and development scripts. Scanning the full
-tree keeps those checks working when a pull request changes only module code.
+PHPStan and Psalm checks cover the module entry point, configuration, tests and
+development scripts. Scanning the full tree keeps those checks working when a
+pull request changes only files in `src/`.
 
 Run `make lint` to check PHP locally. Run the following to apply fixes.
 
