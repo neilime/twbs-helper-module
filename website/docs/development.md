@@ -32,16 +32,16 @@ make test
 
 ## Fix code linting
 
-Repository checks run Super-Linter on the full tree, CodeQL for GitHub Actions
-and action pinning. The linter rules live in `.github/linters/`. Markdownlint,
+Super-Linter checks changed files on pull requests and the full tree on other
+events. Repository checks also run CodeQL for GitHub Actions and verify action
+pins. The linter rules live in `.github/linters/`. Markdownlint,
 Prettier and textlint share one list of generated pages through the root ignore
 files. HTMLHint checks Bootstrap fragments and PHPUnit verifies the snapshots.
 
 PHP CI runs PHP CS Fixer, Rector and PHPStan on the highest compatible PHP
 version. It checks `src/` at level 5 with the Laminas extension. The standalone
 PHPStan and Psalm checks cover the module entry point, configuration, tests and
-development scripts. Scanning the full tree keeps those checks working when a
-pull request changes only files in `src/`.
+development scripts.
 
 Run `make lint` to check PHP locally. Run the following to apply fixes.
 
