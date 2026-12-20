@@ -1,3 +1,3 @@
 <?php
 
-require_once __DIR__ . '/src/TwbsModule/Module.php';
+require_once __DIR__ . '/src/TwbsHelper/Module.php';

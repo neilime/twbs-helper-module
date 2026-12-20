@@ -37,7 +37,7 @@ class Modal extends AbstractHtmlElement
      * @param string|array $content The content of the alert
      * @param array $optionsAndAttributes Options & Html attributes
      * @param boolean $escape Escape HTML in $content. Defaults to true.
-     * @return string The jumbotron XHTML.
+     * @return string The modal XHTML.
      */
     public function __invoke(
         $content,

@@ -7,18 +7,15 @@ use TwbsHelper\Module;
 
 class ModuleTest extends TestCase
 {
-    /**
-     * @var Module
-     */
-    protected $module;
-
-    protected function setUp(): void
+    public function testConfiguredViewHelpersAreLoadable(): void
     {
-        $this->module = new Module();
-    }
+        $module = new Module();
 
-    public function testGetConfig()
-    {
-        $this->assertIsArray($this->module->getConfig());
+        $helpers = $module->getConfig()['view_helpers']['invokables'];
+
+        $this->assertNotEmpty($helpers);
+        foreach ($helpers as $alias => $class) {
+            $this->assertTrue(class_exists($class), "View helper '$alias' references missing class $class.");
+        }
     }
 }
