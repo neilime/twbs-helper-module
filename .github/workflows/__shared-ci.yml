@@ -1,4 +1,4 @@
-name: Shared - Continuous Integration for common tasks
+name: Shared - Continuous Integration
 on:
   workflow_call:
     inputs:
@@ -8,29 +8,49 @@ on:
     outputs:
       website-artifact-id:
         description: The uploaded website build artifact ID
-        value: ${{ jobs.build-website.outputs.artifact-id }}
+        value: ${{ jobs.checks.outputs.website-artifact-id }}
       website-artifact-path:
         description: The uploaded website build artifact path
-        value: ${{ jobs.build-website.outputs.artifact-path }}
+        value: ${{ jobs.checks.outputs.website-artifact-path }}
 permissions: {}
 jobs:
   checks:
-    uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@63aed766521b3b3bff31c4d36f59b2916e90a361 # 2.0.3
+    uses: $/.github/workflows/__checks.yml
     permissions:
-      contents: read
-      id-token: write
-    with:
-      ignore-plugins: false
-      test: '{"coverage":"codecov"}'
-      package: |
-        {
-          "tests": "php <<'PHP'\n<?php\nrequire 'vendor/autoload.php';\n$config = (new TwbsHelper\\ConfigProvider())();\nif (empty($config['view_helpers']) || empty($config['view_manager']['template_map'])) {\n    throw new RuntimeException('The installed module must include its configuration and templates.');\n}\nforeach ($config['view_manager']['template_map'] as $directory) {\n    if (!is_file($directory)) {\n        throw new RuntimeException('Missing packaged template file.');\n    }\n}\nPHP"
-        }
-  build-website:
-    name: Check that website is building without errors
-    uses: $/.github/workflows/__build-website.yml
-    permissions:
+      actions: read
       contents: write
       pull-requests: write
     with:
       publish: ${{ inputs.publish }}
+
+  reports:
+    if: always()
+    needs: checks
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/publish-ci-reports.yml@8a59f38999bcf4993b2edcaa43522d5d3d39078f # 7.0.2
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+      code-quality: write
+      id-token: write
+      security-events: write
+    with:
+      job-results: ${{ needs.checks.outputs.job-results || toJSON(needs) }}
+      lint-reporters: |
+        annotations
+        comment
+      test-results-reporters: |
+        annotations
+        comment
+      test-coverage-reporters: |
+        auto
+        codecov
+
+  complete:
+    name: CI complete
+    if: always()
+    needs: [checks, reports]
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/check-jobs.yml@8a59f38999bcf4993b2edcaa43522d5d3d39078f # 7.0.2
+    permissions: {}
+    with:
+      job-results: ${{ toJSON(needs) }}

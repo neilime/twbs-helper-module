@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare:
-    uses: hoverkraft-tech/ci-github-php/.github/workflows/prepare-package-release.yml@63aed766521b3b3bff31c4d36f59b2916e90a361 # 2.0.3
+    uses: hoverkraft-tech/ci-github-php/.github/workflows/prepare-package-release.yml@5dd5263d33a291efc84282e9d259ea1327bb6e06 # PR #34 (unreleased)
     permissions:
       contents: read
       pull-requests: read
@@ -29,12 +29,15 @@ jobs:
     if: needs.prepare.outputs.status == 'ready'
     uses: $/.github/workflows/__shared-ci.yml
     permissions:
+      actions: read
       contents: write
-      id-token: write
       pull-requests: write
+      code-quality: write
+      id-token: write
+      security-events: write
   publish:
     needs: [prepare, validate]
-    uses: hoverkraft-tech/ci-github-php/.github/workflows/release.yml@63aed766521b3b3bff31c4d36f59b2916e90a361 # 2.0.3
+    uses: hoverkraft-tech/ci-github-php/.github/workflows/release.yml@5dd5263d33a291efc84282e9d259ea1327bb6e06 # PR #34 (unreleased)
     permissions:
       contents: write
       pull-requests: read

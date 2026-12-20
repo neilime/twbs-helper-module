@@ -11,6 +11,8 @@ on:
       artifact-path:
         description: The uploaded website build artifact path
         value: ${{ jobs.build-website.outputs.artifact-path }}
+permissions:
+  contents: read
 jobs:
   generate-phpdoc:
     runs-on: ubuntu-latest
@@ -24,7 +26,7 @@ jobs:
         with:
           persist-credentials: false
       - name: ⚙️ Setup PHP, with composer and extensions
-        uses: hoverkraft-tech/ci-github-php/actions/setup-php@63aed766521b3b3bff31c4d36f59b2916e90a361 # 2.0.3
+        uses: hoverkraft-tech/ci-github-php/actions/setup-php@5dd5263d33a291efc84282e9d259ea1327bb6e06 # PR #34 (unreleased)
         with:
           ignore-plugins: "false"
         id: setup
@@ -54,7 +56,7 @@ jobs:
         with:
           persist-credentials: false
       - name: ⚙️ Setup PHP, with composer and extensions
-        uses: hoverkraft-tech/ci-github-php/actions/setup-php@63aed766521b3b3bff31c4d36f59b2916e90a361 # 2.0.3
+        uses: hoverkraft-tech/ci-github-php/actions/setup-php@5dd5263d33a291efc84282e9d259ea1327bb6e06 # PR #34 (unreleased)
         with:
           ignore-plugins: "false"
         id: setup
@@ -91,7 +93,7 @@ jobs:
         with:
           artifact-ids: ${{ needs.generate-documentation.outputs.artifact-id }}
           path: ${{ needs.generate-documentation.outputs.artifact-path }}
-      - uses: hoverkraft-tech/ci-github-nodejs/actions/setup-node@191d7230d57982bfc11d57f68b005f386a6d7fbf # 3.1.1
+      - uses: hoverkraft-tech/ci-github-nodejs/actions/setup-node@8f4aec59f27feb40a346096045a35165589ac67f # 5.0.1
         id: setup-node
         with:
           working-directory: website
@@ -109,7 +111,7 @@ jobs:
           read -r -a run_script_command <<< "$RUN_SCRIPT_COMMAND"
           "${run_script_command[@]}" build
         working-directory: website
-      - uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@af0bdd6313bd49aaf4a8a7f0de005fb0db856b03 # 4.3.3
+      - uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@8a59f38999bcf4993b2edcaa43522d5d3d39078f # 7.0.2
         if: inputs.publish
         with:
           branch: docs/update-website
