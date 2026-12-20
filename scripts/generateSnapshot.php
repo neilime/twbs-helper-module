@@ -45,7 +45,7 @@ if (!file_exists($composerAutoloadPath = __DIR__ . '/../vendor/autoload.php')) {
 
 if (false === (include $composerAutoloadPath)) {
     throw new \LogicException(sprintf(
-        'An error occured while including composer autoload file "%s"',
+        'An error occurred while including composer autoload file "%s"',
         $composerAutoloadPath
     ));
 }

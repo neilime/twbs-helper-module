@@ -1,14 +1,14 @@
-# Website
+# Documentation site
 
-This website is built with [Docusaurus 3](https://docusaurus.io/), using the current `faster` build pipeline and v4 migration flags enabled in the site config.
+This site is built with [Docusaurus 3](https://docusaurus.io/), using the current `faster` build pipeline and v4 migration flags enabled in the site config.
 
-### Installation
+## Installation
 
 ```bash
-npm install
+npm ci
 ```
 
-### Local Development
+## Local Development
 
 ```bash
 npm start
@@ -16,13 +16,13 @@ npm start
 
 This starts a local development server with live reload.
 
-### Typecheck
+## Typecheck
 
 ```bash
 npm run typecheck
 ```
 
-### Build
+## Build
 
 ```bash
 npm run build
@@ -30,7 +30,7 @@ npm run build
 
 This generates the static site in the `build` directory.
 
-### Deployment
+## Deployment
 
 ```bash
 GIT_USER=<your-github-username> USE_SSH=true npm run deploy

@@ -1,5 +1,4 @@
-import React, { useRef, useState } from "react";
-import { FunctionComponent } from "react";
+import { type FunctionComponent, useRef, useState } from "react";
 
 const AutoResizeFrame: FunctionComponent<{ srcDoc: string }> = ({ srcDoc }) => {
   const ref = useRef<HTMLIFrameElement>(null);
@@ -12,7 +11,7 @@ const AutoResizeFrame: FunctionComponent<{ srcDoc: string }> = ({ srcDoc }) => {
     }
 
     const refreshHeight = () => {
-      setHeight(frameWindow.document.body.scrollHeight + "px");
+      setHeight(`${frameWindow.document.body.scrollHeight}px`);
     };
 
     frameWindow.addEventListener(
@@ -22,16 +21,17 @@ const AutoResizeFrame: FunctionComponent<{ srcDoc: string }> = ({ srcDoc }) => {
           refreshHeight();
         }
       },
-      false
+      false,
     );
 
     refreshHeight();
   };
 
-  const id = "iframe_" + Math.random().toString(36).slice(2, 9);
+  const id = `iframe_${Math.random().toString(36).slice(2, 9)}`;
 
   return (
     <iframe
+      title="Rendered Bootstrap example"
       ref={ref}
       onLoad={onLoad}
       id={id}

@@ -21,7 +21,7 @@ class Alert extends AbstractHtmlElement
      *
      * @param  string  $content     The content of the alert
      * @param  string|array   $optionsAndAttributes  Html attributes of the "<div>" element
-     * @param  boolean $escape      True espace html content '$content'. Default True
+     * @param  boolean $escape      Escape HTML in $content. Defaults to true.
      * @return string The alert XHTML.
      */
     public function __invoke(

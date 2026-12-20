@@ -36,7 +36,7 @@ class Offcanvas extends AbstractHtmlElement
      *
      * @param  string  $content     The content of the offcanvas body
      * @param  iterable   $optionsAndAttributes  Html attributes of the offcanvas "container"
-     * @param  boolean $escape      True espace html content '$content'. Default True
+     * @param  boolean $escape      Escape HTML in $content. Defaults to true.
      * @return string The offcanvas XHTML.
      */
     public function __invoke(

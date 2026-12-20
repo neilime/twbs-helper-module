@@ -31,10 +31,12 @@ jobs:
     permissions:
       actions: read
       contents: write
+      packages: read
       pull-requests: write
       code-quality: write
       id-token: write
       security-events: write
+      statuses: write
   publish:
     needs: [prepare, validate]
     uses: hoverkraft-tech/ci-github-php/.github/workflows/release.yml@5dd5263d33a291efc84282e9d259ea1327bb6e06 # PR #34 (unreleased)

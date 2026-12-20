@@ -19,6 +19,9 @@ jobs:
     permissions:
       actions: read
       contents: write
+      packages: read
+      security-events: write
+      statuses: write
       pull-requests: write
     with:
       publish: ${{ inputs.publish }}

@@ -1,0 +1,5 @@
+[codespell]
+check-hidden =
+skip = package-lock.json,*/package-lock.json,*.log,.git
+# Latin text in the Bootstrap list group fixture.
+ignore-regex = Maecenas sed diam eget risus varius blandit

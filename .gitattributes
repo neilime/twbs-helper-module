@@ -12,3 +12,4 @@
 /Makefile export-ignore
 /phpcs.xml export-ignore
 /phpstan.neon export-ignore
+/biome.json export-ignore

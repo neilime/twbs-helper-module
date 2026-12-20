@@ -38,7 +38,7 @@ class Placeholder extends AbstractHtmlElement
      * Generates a 'placeholder' element
      *
      * @param int|iterable $optionsAndAttributes options and Html attributes of the "<span>" element
-     * @param boolean $escape     True espace html content '$content'. Default True
+     * @param boolean $escape     Escape HTML in $content. Defaults to true.
      * @return string The placeholder XHTML.
      * @throws InvalidArgumentException
      */

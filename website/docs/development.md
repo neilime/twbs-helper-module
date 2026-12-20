@@ -27,6 +27,10 @@ make test
 
 ## Fix code linting
 
+Repository checks run Super-Linter, CodeQL for GitHub Actions and action pinning.
+PHP CI runs PHP CS Fixer, Rector and PHPStan on the highest compatible PHP
+version. Run `make lint` to check PHP locally. Run the following to apply fixes.
+
 ```sh
 make lint-fix
 ```

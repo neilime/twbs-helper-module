@@ -1,4 +1,4 @@
-# Website build dependency security overrides
+# Site build dependency security overrides
 
 Status: Accepted
 
@@ -22,7 +22,7 @@ minimizer plugins also retain serialize-javascript 6.x:
 ## Decision
 
 Use parent-scoped npm overrides in the
-[website manifest](../../website/package.json) for tinypool, both Rsdoctor plugins
+[site manifest](../../website/package.json) for tinypool, both Rsdoctor plugins
 and serialize-javascript. Keep the plugins on the same release line and retain
 `disableClientServer: true`. The committed lockfile records the exact
 versions. This preserves the existing SSG workers and build analysis without
@@ -31,12 +31,21 @@ waiting for Docusaurus to widen its dependency ranges or suppressing the alerts.
 ## Consequences
 
 These overrides cross upstream major-version constraints, so dependency updates
-must retain the website typecheck and production build checks. Validation on
+must retain the site typecheck and production build checks. Validation on
 2026-11-13 used Node.js 26, tinypool 2.2.0, Rsdoctor 1.6.5 and
 serialize-javascript 7.1.4; the build exercised two SSG workers and generated the
 Rsdoctor reports. Tinypool 2 requires Node.js 20
 or a supported release from 22 onward; serialize-javascript 7 requires Node.js 20
-or later. The website build satisfies both requirements.
+or later. The site build satisfies both requirements.
 
 Remove each override when Docusaurus accepts a patched release through its own
 dependency range, then regenerate the lockfile and rerun the same checks.
+
+## 2026-12-20 follow-up
+
+The repository scan found three more dependencies whose parents still require
+older versions. The site overrides [css-what 6](https://github.com/advisories/GHSA-4x64-245j-54h4)
+for the selector parsers and limits the [uuid](https://github.com/advisories/GHSA-w5hq-g745-h8pq)
+and [websocket-driver](https://github.com/advisories/GHSA-mxfr-rg9v-vp3c)
+overrides to SockJS. A clean install on Node.js 26 passed the audit, typecheck,
+selector and server initialization checks, and production build.

@@ -326,19 +326,19 @@ class Dropdown extends AbstractHtmlElement
                 $dropdownOptions['alignment'] = [$dropdownOptions['alignment']];
             }
 
-            $aligmentClasses = [];
-            foreach ($dropdownOptions['alignment'] as $aligment) {
-                $aligmentClasses = array_merge(
-                    $aligmentClasses,
+            $alignmentClasses = [];
+            foreach ($dropdownOptions['alignment'] as $alignment) {
+                $alignmentClasses = array_merge(
+                    $alignmentClasses,
                     $this->getView()->plugin('htmlClass')->plugin('align')->getClassesFromOption(
-                        $aligment,
+                        $alignment,
                         'dropdown-menu'
                     )
                 );
             }
 
-            if ($aligmentClasses) {
-                $menuAttributes->merge(['class' => $aligmentClasses]);
+            if ($alignmentClasses) {
+                $menuAttributes->merge(['class' => $alignmentClasses]);
             }
         }
 

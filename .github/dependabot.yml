@@ -1,6 +1,8 @@
 version: 2
 updates:
   - package-ecosystem: composer
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 20
     versioning-strategy: increase
     directories:
@@ -28,6 +30,8 @@ updates:
           - "*"
 
   - package-ecosystem: npm
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 20
     versioning-strategy: increase
     directory: "/website"
@@ -55,6 +59,8 @@ updates:
           - "*"
 
   - package-ecosystem: "docker"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 20
     directory: "/"
     schedule:
@@ -67,6 +73,8 @@ updates:
           - "*"
 
   - package-ecosystem: github-actions
+    cooldown:
+      default-days: 7
     directories:
       - "/"
       - "/.github/workflows/actions/**/*"
@@ -80,6 +88,8 @@ updates:
           - "*"
 
   - package-ecosystem: "devcontainers"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 20
     directory: "/"
     schedule:

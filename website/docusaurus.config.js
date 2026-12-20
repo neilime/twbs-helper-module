@@ -5,7 +5,7 @@ const {
 // With JSDoc @type annotations, IDEs can provide config autocompletion
 /** @type {import('@docusaurus/types').DocusaurusConfig} */
 (
-  module.exports = {
+  (module.exports = {
     future: {
       faster: true,
       v4: {
@@ -164,5 +164,5 @@ const {
           additionalLanguages: ["php"],
         },
       }),
-  }
+  })
 );

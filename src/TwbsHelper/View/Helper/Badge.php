@@ -33,7 +33,7 @@ class Badge extends AbstractHtmlElement
      *
      * @param string $content    The content of the badge
      * @param string|array $optionsAndAttributes options and Html attributes of the "<span>" element
-     * @param boolean $escape     True espace html content '$content'. Default True
+     * @param boolean $escape     Escape HTML in $content. Defaults to true.
      * @return string The badge XHTML.
      * @throws InvalidArgumentException
      */

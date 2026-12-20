@@ -9,7 +9,7 @@ use InvalidArgumentException;
  *
  * @param  string $content The content of the column
  * @param  string|array $optionsAndAttributes  Column options and Html attributes of the "<div>" element
- * @param  boolean $escape True espace html content '$content'. Default True
+ * @param  boolean $escape Escape HTML in $content. Defaults to true.
  * @return string The column XHTML.
  */
 class GridColumn extends AbstractHtmlElement

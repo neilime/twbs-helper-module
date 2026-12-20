@@ -2,12 +2,7 @@
   "name": "neilime/twbs-helper-module",
   "type": "library",
   "description": "Laminas (formerly Zend Framework) module for easy integration of Twitter Bootstrap",
-  "keywords": [
-    "Laminas",
-    "Zend Framework",
-    "Twitter Bootstrap",
-    "module"
-  ],
+  "keywords": ["Laminas", "Zend Framework", "Twitter Bootstrap", "module"],
   "homepage": "http://neilime.github.io/twbs-helper-module/",
   "license": "MIT",
   "minimum-stability": "stable",
@@ -72,13 +67,7 @@
     "rector": "@rector:fix --dry-run",
     "rector:fix": "tools/vendor/bin/rector process src",
     "phpstan": "tools/vendor/bin/phpstan analyse --level 5 src",
-    "ci": [
-      "@php-cs-fixer",
-      "@rector",
-      "@phpstan",
-      "@test",
-      "@generate-docs"
-    ]
+    "ci": ["@php-cs-fixer", "@rector", "@phpstan", "@test", "@generate-docs"]
   },
   "config": {
     "optimize-autoloader": true,

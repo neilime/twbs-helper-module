@@ -25,7 +25,7 @@ class HtmlElement extends AbstractHtmlElement
      * @param  string  $tag     The tag of the element
      * @param  iterable   $attributes  Html attributes of the element
      * @param  string  $content     The content of the alert
-     * @param  boolean $escape      True espace html content '$content'. Default True
+     * @param  boolean $escape      Escape HTML in $content. Defaults to true.
      * @return string The element XHTML.
      */
     public function __invoke(
