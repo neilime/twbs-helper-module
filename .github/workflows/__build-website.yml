@@ -11,11 +11,12 @@ on:
       artifact-path:
         description: The uploaded website build artifact path
         value: ${{ jobs.build-website.outputs.artifact-path }}
-permissions:
-  contents: read
+permissions: {}
 jobs:
   generate-phpdoc:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     env:
       ARTIFACT_PATH: ./website/docs/phpdoc
     outputs:
@@ -46,6 +47,8 @@ jobs:
           path: ${{ env.ARTIFACT_PATH }}
   generate-documentation:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     env:
       ARTIFACT_PATH: ./website/docs
     outputs:
