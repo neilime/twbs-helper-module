@@ -50,7 +50,7 @@ class Bootstrap
 
     private static function loadApplicationConfig(): array
     {
-        $applicationConfigPath = __DIR__ . '/config/application-config.php';
+        $applicationConfigPath = dirname(__DIR__) . '/config/application-config.php';
         if (!file_exists($applicationConfigPath)) {
             throw new LogicException(sprintf(
                 'Application configuration file "%s" does not exist',
@@ -74,7 +74,7 @@ class Bootstrap
         $mergedConfig = [];
         $mergedConfig = ArrayUtils::merge($mergedConfig, (new TwbsHelperConfigProvider())());
 
-        return ArrayUtils::merge($mergedConfig, require __DIR__ . '/config/module-config.php');
+        return ArrayUtils::merge($mergedConfig, require dirname(__DIR__) . '/config/module-config.php');
     }
 
     private static function createServiceManager(array $applicationConfig, array $mergedConfig): ServiceManager
@@ -94,7 +94,9 @@ class Bootstrap
     private static function registerViewServices(ServiceManager $serviceManager): void
     {
         // Base services that were previously provided by laminas-mvc.
-        $serviceManager->setFactory('ViewHelperManager', static function (ServiceManager $container): HelperPluginManager {
+        $serviceManager->setFactory('ViewHelperManager', static function (
+            ServiceManager $container
+        ): HelperPluginManager {
             $helperManager = new HelperPluginManager($container);
 
             $config = $container->has('config') ? $container->get('config') : [];
@@ -260,7 +262,7 @@ class Bootstrap
      */
     protected static function findParentPath($path)
     {
-        $currentDir = __DIR__;
+        $currentDir = dirname(__DIR__);
         $previousDir = '.';
         while (!is_dir($previousDir . '/' . $path)) {
             $currentDir = dirname($currentDir);
@@ -272,18 +274,3 @@ class Bootstrap
         return $currentDir . '/' . $path;
     }
 }
-
-error_reporting(E_ALL);
-
-// Composer autoloading
-if (!file_exists($composerAutoloadPath = __DIR__ . '/../vendor/autoload.php')) {
-    throw new LogicException('Composer autoload file "' . $composerAutoloadPath . '" does not exist');
-}
-if (false === (include $composerAutoloadPath)) {
-    throw new LogicException(sprintf(
-        'An error occurred while including composer autoload file "%s"',
-        $composerAutoloadPath
-    ));
-}
-
-Bootstrap::init();

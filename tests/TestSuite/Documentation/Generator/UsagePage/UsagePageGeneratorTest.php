@@ -4,15 +4,15 @@ namespace TestSuite\Documentation\Generator\UsagePage;
 
 use Documentation\Generator\Configuration;
 use Documentation\Generator\FileSystem\File;
-use Documentation\Generator\UsagePageGenerator;
+use Documentation\Generator\UsagePage\UsagePageGenerator;
 use Documentation\Test\Config;
 use PHPUnit\Framework\TestCase;
-use MockObject;
+use PHPUnit\Framework\MockObject\MockObject;
 
 class UsagePageGeneratorTest extends TestCase
 {
     /**
-     * @var MockObject
+     * @var File&MockObject
      */
     protected $file;
 
@@ -33,7 +33,7 @@ class UsagePageGeneratorTest extends TestCase
         );
         $config = new Config();
 
-        $this->usagePageGenerator = new \Documentation\Generator\UsagePage\UsagePageGenerator(
+        $this->usagePageGenerator = new UsagePageGenerator(
             $configuration,
             $config
         );

@@ -21,13 +21,17 @@ class UsagePageFileGeneratorTest extends TestCase
 
     private string $rootDirPath;
 
+    private string $usageDirPath;
+
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->file = $this->createMock(File::class);
-        $this->rootDirPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'twbs-helper-usage-page-' . bin2hex(random_bytes(8));
-        mkdir($this->rootDirPath . DIRECTORY_SEPARATOR . 'website' . DIRECTORY_SEPARATOR . 'docs' . DIRECTORY_SEPARATOR . 'usage', 0o777, true);
+        $this->rootDirPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'twbs-helper-' . bin2hex(random_bytes(8));
+        $this->usageDirPath = $this->rootDirPath . DIRECTORY_SEPARATOR
+            . implode(DIRECTORY_SEPARATOR, ['website', 'docs', 'usage']);
+        mkdir($this->usageDirPath, 0o777, true);
 
         $configuration = new Configuration(
             $this->rootDirPath,
@@ -64,7 +68,7 @@ class UsagePageFileGeneratorTest extends TestCase
 
     public function testGenerateShouldCreateUsagePage(): void
     {
-        $usageDirPath = realpath($this->rootDirPath . DIRECTORY_SEPARATOR . 'website' . DIRECTORY_SEPARATOR . 'docs' . DIRECTORY_SEPARATOR . 'usage');
+        $usageDirPath = realpath($this->usageDirPath);
         $pageDirPath = $usageDirPath . DIRECTORY_SEPARATOR . 'n-a';
         $pagePath = $pageDirPath . DIRECTORY_SEPARATOR . 'n-a.mdx';
         $categoryPath = $pageDirPath . DIRECTORY_SEPARATOR . '_category_.json';
@@ -104,10 +108,10 @@ class UsagePageFileGeneratorTest extends TestCase
         $this->file->method('dirExists')->willReturn(false);
 
         $this->expectExceptionMessage(
-            'Usage dir path "' . $this->rootDirPath . DIRECTORY_SEPARATOR . 'website' . DIRECTORY_SEPARATOR . 'docs' . DIRECTORY_SEPARATOR . 'usage" does not exist'
+            'Usage dir path "' . $this->usageDirPath . '" does not exist'
         );
 
-        rmdir($this->rootDirPath . DIRECTORY_SEPARATOR . 'website' . DIRECTORY_SEPARATOR . 'docs' . DIRECTORY_SEPARATOR . 'usage');
+        rmdir($this->usageDirPath);
         rmdir($this->rootDirPath . DIRECTORY_SEPARATOR . 'website' . DIRECTORY_SEPARATOR . 'docs');
         rmdir($this->rootDirPath . DIRECTORY_SEPARATOR . 'website');
 

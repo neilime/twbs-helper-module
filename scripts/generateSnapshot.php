@@ -2,35 +2,35 @@
 
 /**
  * HTML Snapshot Generator for TwbsHelper Module
- * 
+ *
  * This script generates normalized HTML snapshots for testing Bootstrap components
  * in the TwbsHelper (Twitter Bootstrap Helper) module for Laminas framework.
- * 
- * It transforms raw HTML content coming from Bootstrap documentation website (https://getbootstrap.com/docs) to a valid expected format
- * 
+ *
+ * It normalizes raw HTML from the Bootstrap documentation (https://getbootstrap.com/docs).
+ *
  * PURPOSE:
  * - Generate consistent, normalized HTML snapshots for regression testing
  * - Ensure HTML output from Bootstrap components remains stable across code changes
  * - Support automated documentation generation and test validation
- * 
+ *
  * FUNCTIONALITY:
  * - Parses and normalizes HTML content using DOMDocument
  * - Standardizes HTML elements (forms, buttons, inputs) with default attributes
  * - Sorts CSS classes and HTML attributes alphabetically for consistency
  * - Removes comments and formats output with proper indentation
  * - Creates snapshot files in the __snapshots__ directory structure
- * 
+ *
  * USAGE:
  *   php scripts/generateSnapshot.php "Snapshot Title" "<html>Content</html>"
- * 
+ *
  * PARAMETERS:
  *   $argv[1] - Snapshot title (used for file naming and organization)
  *   $argv[2] - Raw HTML content to process and normalize - Copied from Bootstrap documentation website
- * 
+ *
  * OUTPUT:
  *   Creates normalized HTML files in:
  *   tests/TestSuite/Documentation/Tests/__snapshots__/{SafeTitle}__{Incrementor}.html
- * 
+ *
  * EXAMPLES:
  *   php scripts/generateSnapshot.php "Components / Progress / Basic" \
  *     '<div class="progress"><div class="progress-bar"></div></div>'
@@ -54,7 +54,7 @@ if (false === (include $composerAutoloadPath)) {
 if (empty($argv[1])) {
     throw new \InvalidArgumentException(sprintf(
         '%s expects first parameter being a snapshot title',
-        $argv[0],
+        $argv[0] ?? __FILE__,
     ));
 }
 
@@ -78,7 +78,7 @@ $snapshotService = new \Documentation\Test\SnapshotService($testsDirPath);
 $snapshot = \Spatie\Snapshots\Snapshot::forTestCase(
     $snapshotService->getSnapshotIdFromTitle($snapshotTitle),
     dirname($snapshotService->getSnapshotPathFromTitle($snapshotTitle)),
-    new \Spatie\Snapshots\Drivers\HtmlDriver
+    new \Spatie\Snapshots\Drivers\HtmlDriver()
 );
 
 // Configure DOM document for HTML processing
@@ -109,7 +109,7 @@ foreach ($xpath->query('//button') as $button) {
     }
 }
 
-// Standardize input elements: ensure consistent name and value attributes  
+// Standardize input elements: ensure consistent name and value attributes
 foreach ($xpath->query('//input') as $input) {
     if (!$input->getAttribute('name')) {
         $type = $input->getAttribute('type');

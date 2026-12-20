@@ -20,8 +20,10 @@ class UsagePageFileGenerator
      */
     private $pagePathInfo = null;
 
-    public function __construct(private readonly Configuration $configuration, private readonly Config $documentationTestConfig)
-    {
+    public function __construct(
+        private readonly Configuration $configuration,
+        private readonly Config $documentationTestConfig
+    ) {
     }
 
     public function generate(string $content)

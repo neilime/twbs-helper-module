@@ -47,7 +47,7 @@ class FormTest extends TestCase
 
     public function testInitializeAnHorizontalFormClass()
     {
-        $horizontalFormClass = new class () extends Form {
+        $horizontalFormClass = new /** @extends Form<array<string, mixed>> */ class () extends Form {
             public function prepare()
             {
                 $this->setName('form');
@@ -65,7 +65,7 @@ class FormTest extends TestCase
                         'placeholder' => 'Email',
                     ],
                 ]);
-                parent::prepare();
+                return parent::prepare();
             }
         };
 
@@ -136,11 +136,11 @@ class FormTest extends TestCase
         $this->assertEquals(
             '<form id="form" method="POST" name="form" role="form">' . PHP_EOL .
                 '    <div class="mb-3&#x20;row">' . PHP_EOL .
-                '        <label class="col-form-label&#x20;col-sm-2" for="inputDisplayname1">'.
+                '        <label class="col-form-label&#x20;col-sm-2" for="inputDisplayname1">' .
                 'Display name</label>' . PHP_EOL .
                 '        <div class="col-sm-10">' . PHP_EOL .
-                '            <input class="form-control" id="inputDisplayname1" name="displayname" placeholder="Display&#x20;name" ' .
-                'type="text" value=""/>' . PHP_EOL .
+                '            <input class="form-control" id="inputDisplayname1" name="displayname" ' .
+                'placeholder="Display&#x20;name" type="text" value=""/>' . PHP_EOL .
                 '        </div>' . PHP_EOL .
                 '    </div>' . PHP_EOL .
                 '    <fieldset class="mb-3&#x20;row">' . PHP_EOL .
@@ -148,8 +148,8 @@ class FormTest extends TestCase
                 '            <label class="col-form-label&#x20;col-sm-2" for="inputEmail3">' .
                 'Email</label>' . PHP_EOL .
                 '            <div class="col-sm-10">' . PHP_EOL .
-                '                <input class="form-control" id="inputEmail3" name="credentials&#x5B;email&#x5D;" placeholder="Email" ' .
-                'type="email" value=""/>' . PHP_EOL .
+                '                <input class="form-control" id="inputEmail3" name="credentials&#x5B;email&#x5D;" ' .
+                'placeholder="Email" type="email" value=""/>' . PHP_EOL .
                 '            </div>' . PHP_EOL .
                 '        </div>' . PHP_EOL .
                 '    </fieldset>' . PHP_EOL .

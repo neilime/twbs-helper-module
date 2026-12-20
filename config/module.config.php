@@ -2,6 +2,9 @@
 
 namespace TwbsHelper;
 
+use Laminas\I18n\Translator\TranslatorServiceFactory;
+use TwbsHelper\Form\View\Helper\Factory\FormModuleOptionsFactory;
+
 return [
     'twbshelper' => [
         'ignoredViewHelpers'        => [
@@ -25,7 +28,7 @@ return [
     'service_manager' => [
         'factories' => [
             \TwbsHelper\Options\ModuleOptions::class         => \TwbsHelper\Options\Factory\ModuleOptionsFactory::class,
-            \Laminas\I18n\Translator\TranslatorInterface::class => \Laminas\I18n\Translator\TranslatorServiceFactory::class,
+            \Laminas\I18n\Translator\TranslatorInterface::class => TranslatorServiceFactory::class,
         ],
     ],
 
@@ -130,10 +133,10 @@ return [
         ],
 
         'factories' => [
-            \TwbsHelper\Form\View\Helper\Form::class           => \TwbsHelper\Form\View\Helper\Factory\FormModuleOptionsFactory::class,
-            \TwbsHelper\Form\View\Helper\FormElement::class    => \TwbsHelper\Form\View\Helper\Factory\FormModuleOptionsFactory::class,
-            \TwbsHelper\Form\View\Helper\FormRow::class        => \TwbsHelper\Form\View\Helper\Factory\FormModuleOptionsFactory::class,
-            \TwbsHelper\Form\View\Helper\FormCollection::class => \TwbsHelper\Form\View\Helper\Factory\FormModuleOptionsFactory::class,
+            \TwbsHelper\Form\View\Helper\Form::class           => FormModuleOptionsFactory::class,
+            \TwbsHelper\Form\View\Helper\FormElement::class    => FormModuleOptionsFactory::class,
+            \TwbsHelper\Form\View\Helper\FormRow::class        => FormModuleOptionsFactory::class,
+            \TwbsHelper\Form\View\Helper\FormCollection::class => FormModuleOptionsFactory::class,
         ],
 
         'aliases' => [

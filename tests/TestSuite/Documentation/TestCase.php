@@ -91,8 +91,6 @@ class TestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Extract test cases values for a given tests configuration
-     * @param array $testsConfig
-     * @param string|null $parentTitle
      * @return array
      * @throws InvalidArgumentException
      */
@@ -121,10 +119,7 @@ class TestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Create a test case array for the given test config if tests params exist
-     * @param array $testConfig The test config array, expects ['rendering' => closure]
-     * @param string $title The title of this test
-     * @return array An empty array if no test was found, else [ $title => [rendering, expected] ]
-     * @throws InvalidArgumentException
+     * @return array An empty array if no test was found, else [ $title => [rendering] ]
      */
     protected static function extractTestCaseFromTestConfig(
         Config $documentationTestConfig

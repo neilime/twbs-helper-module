@@ -302,7 +302,10 @@ class Table extends AbstractHtmlElement
             }
         } else {
             // Rows can be a list of cells
-            $rowsAreListOfcells = !in_array(false, array_map(fn ($value) => is_scalar($value) || !ArrayUtils::isList($value), $groupRows));
+            $rowsAreListOfcells = !in_array(false, array_map(
+                fn ($value) => is_scalar($value) || !ArrayUtils::isList($value),
+                $groupRows
+            ));
 
             if ($rowsAreListOfcells) {
                 $groupRows = [$groupRows];

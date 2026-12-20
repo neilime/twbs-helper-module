@@ -238,9 +238,16 @@ class Modal extends AbstractHtmlElement
 
             match ($part['type']) {
                 self::MODAL_TITLE => $headerPart .= ($headerPart ? PHP_EOL : '') . $partContent,
-                self::MODAL_GRID, self::MODAL_FORM, self::MODAL_SUBTITLE, self::MODAL_TEXT, self::MODAL_DIVIDER, self::MODAL_BUTTON => $bodyPart .= ($bodyPart ? PHP_EOL : '') . $partContent,
+                self::MODAL_GRID,
+                self::MODAL_FORM,
+                self::MODAL_SUBTITLE,
+                self::MODAL_TEXT,
+                self::MODAL_DIVIDER,
+                self::MODAL_BUTTON => $bodyPart .= ($bodyPart ? PHP_EOL : '') . $partContent,
                 self::MODAL_FOOTER => $footerPart .= ($footerPart ? PHP_EOL : '') . $partContent,
-                default => throw new DomainException(self::class . ' part type "' . $part['type'] . '" is not supported'),
+                default => throw new DomainException(
+                    self::class . ' part type "' . $part['type'] . '" is not supported'
+                ),
             };
         }
 

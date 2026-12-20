@@ -173,32 +173,30 @@ class FormRowsTest extends AbstractViewHelperTestCase
 
     public function testGetFormCollectionHelperThrowsWhenConfiguredHelperIsInvalid(): void
     {
+        $renderer = $this->createStub(PhpRenderer::class);
+        $renderer->method('plugin')->willReturn(new stdClass());
         $helper = new FormRows();
-        $helper->setView(new class () extends PhpRenderer {
-            public function plugin($name, ?array $options = null): object
-            {
-                return new stdClass();
-            }
-        });
+        $helper->setView($renderer);
 
         $this->expectException(LogicException::class);
-        $this->expectExceptionMessage('FormCollection helper expects an instanceof \\TwbsHelper\\Form\\View\\Helper\\FormCollection, "stdClass" defined');
+        $this->expectExceptionMessage(
+            'FormCollection helper expects an instanceof \\' . FormCollection::class . ', "stdClass" defined'
+        );
 
         $this->invokeProtected($helper, 'getFormCollectionHelper');
     }
 
     public function testGetFormRowHelperThrowsWhenConfiguredHelperIsInvalid(): void
     {
+        $renderer = $this->createStub(PhpRenderer::class);
+        $renderer->method('plugin')->willReturn(new stdClass());
         $helper = new FormRows();
-        $helper->setView(new class () extends PhpRenderer {
-            public function plugin($name, ?array $options = null): object
-            {
-                return new stdClass();
-            }
-        });
+        $helper->setView($renderer);
 
         $this->expectException(LogicException::class);
-        $this->expectExceptionMessage('FormCollection helper expects an instanceof \\TwbsHelper\\Form\\View\\Helper\\FormRow, "stdClass" defined');
+        $this->expectExceptionMessage(
+            'FormCollection helper expects an instanceof \\' . FormRow::class . ', "stdClass" defined'
+        );
 
         $this->invokeProtected($helper, 'getFormRowHelper');
     }

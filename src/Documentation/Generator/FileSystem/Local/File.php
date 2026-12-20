@@ -16,7 +16,9 @@ class File implements \Documentation\Generator\FileSystem\File
     public function removeDir($dirPath)
     {
         if (!$this->dirExists($dirPath)) {
-            throw new InvalidArgumentException('Given directory path "' . $dirPath . '" is not an existing directory path');
+            throw new InvalidArgumentException(
+                'Given directory path "' . $dirPath . '" is not an existing directory path'
+            );
         }
 
         $dirObj = new RecursiveDirectoryIterator($dirPath, RecursiveDirectoryIterator::SKIP_DOTS);

@@ -82,6 +82,9 @@ class Spacing extends AbstractHelper
 
     protected function isSpacingClass(string $testClass): bool
     {
-        return preg_match('/^(' . implode('|', static::$allowedProperties) . ')?-?(' . implode('|', static::$allowedSides) . ')?-?(' . implode('|', static::$allowedSizes) . ')$/', $testClass);
+        $pattern = '/^(' . implode('|', static::$allowedProperties)
+            . ')?-?(' . implode('|', static::$allowedSides)
+            . ')?-?(' . implode('|', static::$allowedSizes) . ')$/';
+        return preg_match($pattern, $testClass);
     }
 }

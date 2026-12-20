@@ -13,8 +13,13 @@ class Configuration
      * @param int $maxNestedDir
      * @param File $file
      */
-    public function __construct(private $rootDirPath, private $testsDirPath, private $bootstrapVersion, private $maxNestedDir, private $file)
-    {
+    public function __construct(
+        private $rootDirPath,
+        private $testsDirPath,
+        private $bootstrapVersion,
+        private $maxNestedDir,
+        private $file
+    ) {
     }
 
     public function getRootDirPath()
