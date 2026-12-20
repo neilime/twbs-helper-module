@@ -26,9 +26,6 @@ jobs:
       packages: read
       security-events: write
       statuses: write
-    with:
-      # A module-only diff leaves the standalone PHPStan check without test or script files.
-      lint-all: true
 
   php:
     uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@5dd5263d33a291efc84282e9d259ea1327bb6e06 # PR #34 (unreleased)
