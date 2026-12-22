@@ -116,22 +116,22 @@ jobs:
           read -r -a run_script_command <<< "$RUN_SCRIPT_COMMAND"
           "${run_script_command[@]}" build
         working-directory: website
-      - name: Propose generated documentation for review
+      - name: Merge generated documentation after review
         if: inputs.publish
-        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        # FIXME: Pin the release that includes https://github.com/hoverkraft-tech/ci-github-common/pull/731
+        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@a1c58cece326b4afbf7605054bc132fc6f0effd4 # PR #731
         with:
           branch: docs/update-website
-          sign-commits: true
-          signoff: true
-          delete-branch: true
+          merge-method: squash
+          auto-merge: "true"
           add-paths: |
             website/docs/phpdoc
             website/docs/usage
             website/src/pages/index.mdx
           title: "docs: update documentation"
           body: |
-            The website build generated these pages from the README, usage examples and PHP source.
-            Review the changes to keep the repository in sync with GitHub Pages.
+            The site build generated these pages from the README, usage examples and PHP source.
+            GitHub will squash and merge this update once the required review and checks pass.
           commit-message: "docs: update documentation"
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         id: artifact-full-path

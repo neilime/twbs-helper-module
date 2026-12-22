@@ -60,5 +60,5 @@ make ci
 On `main`, CI builds the site from the generated home page, usage examples and
 PHP API reference. After the checks pass, GitHub Pages deploys that build.
 If the generated files changed, CI opens or updates a signed pull request on
-`docs/update-website` for review. Deployment does not wait for that pull request
-to merge.
+`docs/update-website`. GitHub automatically squashes and merges the changes
+after the required review and checks pass. Deployment does not wait for approval.
