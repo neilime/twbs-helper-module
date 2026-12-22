@@ -61,9 +61,7 @@ updates:
   - package-ecosystem: github-actions
     cooldown:
       default-days: 7
-    directories:
-      - "/"
-      - "/.github/workflows/actions/**/*"
+    directory: "/"
     schedule:
       interval: weekly
       day: friday

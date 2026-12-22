@@ -6,17 +6,29 @@ sidebar_position: 4
 
 ## Setup
 
-Local builds select the highest stable PHP release allowed by `composer.json` using the
-shared Hoverkraft resolver. Docker is the only runtime required on the host. The
-resolver revision comes from the existing `ci-github-php` workflow pins, so dependency
-updates also apply to local builds. A checkout with consistent workflow pins is required
-for automatic selection. Override the selection with `make PHP_VERSION=8.2 setup`; use
-the same override for later commands. Without an override, commands use the local `dev`
-image created by setup. Rebuild it to pick up newly available compatible releases. CI
-automatically tests every compatible stable minor.
+Use Docker and Make, or reopen the repository in a Dev Container. The Dev
+Container runs `make setup` automatically. On the host, start with the same
+command. It builds the PHP image and resolves the local Composer dependencies.
 
 ```sh
 make setup
+make lint
+make test
+```
+
+`make ci` runs lint and tests together after setup. Run `make help` to list
+project commands and `make shell` to open a terminal in the PHP image.
+Pass PHPUnit arguments with `make test ARGS='--coverage-text'`.
+
+The default image uses the newest stable PHP version allowed by
+`composer.json`. The resolver comes from the same commit as the PHP CI workflow
+in `.github/workflows/__checks.yml`. Rerun setup to pick up a new patch.
+
+For a specific runtime, use the same override during setup and testing.
+
+```sh
+make PHP_VERSION=8.2 setup
+make PHP_VERSION=8.2 test
 ```
 
 Renovate checks the Dockerfile on Fridays and on manual runs. It tracks the
@@ -24,11 +36,12 @@ PHP and Composer images, Debian packages and PCOV. The Dockerfile's default
 PHP tag receives patch updates. When extending PHP support, update that tag
 alongside the Composer constraint. Dependabot manages the other ecosystems.
 
-## Running tests
+## Testing the module
 
-```sh
-make test
-```
+CI runs PHPUnit on every supported PHP minor. The package check loads the
+installed module and verifies each template in a separate Composer project.
+Use `make test-update` only when intentionally changing the snapshots.
+Use `make generate-docs` to rebuild the documentation separately.
 
 ## Fix code linting
 
