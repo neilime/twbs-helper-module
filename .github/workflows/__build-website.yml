@@ -83,10 +83,6 @@ jobs:
       pull-requests: write
     env:
       ARTIFACT_PATH: ./website/build
-      DOCUMENTATION_PATHS: |-
-        website/docs/phpdoc
-        website/docs/usage
-        website/src/pages/index.mdx
     outputs:
       artifact-id: ${{ steps.upload-artifact.outputs.artifact-id }}
       artifact-path: ${{ env.ARTIFACT_PATH }}
@@ -120,25 +116,18 @@ jobs:
           read -r -a run_script_command <<< "$RUN_SCRIPT_COMMAND"
           "${run_script_command[@]}" build
         working-directory: website
-      - name: Check for generated documentation changes
-        id: documentation
-        if: inputs.publish
-        shell: bash
-        run: |
-          mapfile -t paths <<< "$DOCUMENTATION_PATHS"
-          changes=$(git status --porcelain -- "${paths[@]}")
-          if [[ -n "$changes" ]]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
       - name: Merge generated documentation after review
-        if: inputs.publish && steps.documentation.outputs.changed == 'true'
+        if: inputs.publish
         # FIXME: Pin the release that includes https://github.com/hoverkraft-tech/ci-github-common/pull/731
-        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@ad2c11e2d0c752d38c26091354a539dbbf27b226 # PR #731
+        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@e78c3e468cd6ecce740dc6144e116e892058e752 # PR #731
         with:
           branch: docs/update-website
           merge-method: squash
           bypass-branch-protection: "false"
-          add-paths: ${{ env.DOCUMENTATION_PATHS }}
+          add-paths: |
+            website/docs/phpdoc
+            website/docs/usage
+            website/src/pages/index.mdx
           title: "docs: update documentation"
           body: |
             The site build generated these pages from the README, usage examples and PHP source.
