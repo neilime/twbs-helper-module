@@ -55,7 +55,7 @@ make lint-fix
 make ci
 ```
 
-## Publishing the website
+## Publishing the site
 
 On `main`, CI builds the site from the generated home page, usage examples and
 PHP API reference. After the checks pass, GitHub Pages deploys that build.
