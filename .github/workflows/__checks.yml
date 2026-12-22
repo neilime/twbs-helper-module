@@ -28,7 +28,7 @@ jobs:
       statuses: write
 
   php:
-    uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@db7b1b090b700e304dd243a33f76c5477241920b # 4.0.0
+    uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@ce1de33a20e028d3fbc3c3320f70034d5fde5fb5 # 4.0.1
     permissions:
       actions: read
       contents: read
@@ -36,8 +36,9 @@ jobs:
       ignore-plugins: false
       package: |
         {
-          "tests": "php <<'PHP'\n<?php\nrequire getenv('PACKAGE_INSTALL_PATH') . '/Module.php';\nrequire 'vendor/autoload.php';\n$config = (new TwbsHelper\\Module())->getConfig();\nif (empty($config['view_helpers']) || empty($config['view_manager']['template_map'])) {\n    throw new RuntimeException('The installed module must include its configuration and templates.');\n}\nforeach ($config['view_manager']['template_map'] as $directory) {\n    if (!is_file($directory)) {\n        throw new RuntimeException('Missing packaged template file.');\n    }\n}\nPHP"
+          "tests": "php \"$GITHUB_WORKSPACE/tests/check-package.php\""
         }
+
   build-website:
     name: Build website
     uses: $/.github/workflows/__build-website.yml
