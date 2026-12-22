@@ -11,7 +11,7 @@ $finder = Finder::create()
 return (new Config())
     ->setRules([
         '@PSR12' => true,
-        '@PHP84Migration' => true,
+        '@PHP82Migration' => true,
         'array_indentation' => true,
         'global_namespace_import' => true,
     ])
