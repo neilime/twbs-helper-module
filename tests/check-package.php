@@ -6,7 +6,8 @@ use TwbsHelper\Module;
 require getenv('PACKAGE_INSTALL_PATH') . '/Module.php';
 require getcwd() . '/vendor/autoload.php';
 
-$config = (new Module())->getConfig();
+$module = new Module();
+$config = $module->getConfig();
 if (empty($config['view_helpers']) || empty($config['view_manager']['template_map'])) {
     throw new RuntimeException('The installed module must include its configuration and templates.');
 }
