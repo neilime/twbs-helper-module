@@ -71,7 +71,11 @@ make ci
 ## Publishing the site
 
 On `main`, CI builds the site from the generated home page, usage examples and
-PHP API reference. After the checks pass, GitHub Pages deploys that build.
-If the generated files changed, CI opens or updates a signed pull request on
-`docs/update-website`. GitHub automatically squashes and merges the changes
-after the required review and checks pass. Deployment does not wait for approval.
+PHP API reference. If these files are unchanged, GitHub Pages deploys the build
+after CI passes.
+
+When the files change, CI opens or updates a signed pull request on
+`docs/update-website`. Review the changes so GitHub can squash and merge them.
+Pages waits for the merge and all CI checks. If the merge is still pending after
+30 minutes, CI fails and the published site stays unchanged. After the pull
+request merges, run the main CI workflow again if deployment is still pending.
