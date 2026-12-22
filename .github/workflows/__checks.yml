@@ -43,7 +43,6 @@ jobs:
     name: Build website
     uses: $/.github/workflows/__build-website.yml
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     with:
       publish: ${{ inputs.publish }}
