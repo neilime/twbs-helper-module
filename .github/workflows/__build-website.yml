@@ -50,7 +50,7 @@ jobs:
     permissions:
       contents: read
     env:
-      ARTIFACT_PATH: ./website/docs
+      ARTIFACT_PATH: ./website
     outputs:
       artifact-id: ${{ steps.upload-artifact.outputs.artifact-id }}
       artifact-path: ${{ env.ARTIFACT_PATH }}
@@ -70,7 +70,9 @@ jobs:
         id: upload-artifact
         with:
           name: documentation
-          path: ${{ env.ARTIFACT_PATH }}
+          path: |
+            ${{ env.ARTIFACT_PATH }}/docs/usage
+            ${{ env.ARTIFACT_PATH }}/src/pages/index.mdx
   build-website:
     needs:
       - generate-phpdoc
@@ -114,17 +116,22 @@ jobs:
           read -r -a run_script_command <<< "$RUN_SCRIPT_COMMAND"
           "${run_script_command[@]}" build
         working-directory: website
-      - uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@8236de65f1b3ceab260e7f5fd6bcab99c25940f0 # 8.0.2
+      - name: Propose generated documentation for review
         if: inputs.publish
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           branch: docs/update-website
+          sign-commits: true
+          signoff: true
+          delete-branch: true
+          add-paths: |
+            website/docs/phpdoc
+            website/docs/usage
+            website/src/pages/index.mdx
           title: "docs: update documentation"
           body: |
-            Automated documentation update for the website.
-
-            This pull request was created and merged by the website build workflow.
-
-            [skip ci]
+            The website build generated these pages from the README, usage examples and PHP source.
+            Review the changes to keep the repository in sync with GitHub Pages.
           commit-message: "docs: update documentation"
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         id: artifact-full-path

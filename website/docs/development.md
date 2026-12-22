@@ -54,3 +54,11 @@ make lint-fix
 ```sh
 make ci
 ```
+
+## Publishing the website
+
+On `main`, CI builds the site from the generated home page, usage examples and
+PHP API reference. After the checks pass, GitHub Pages deploys that build.
+If the generated files changed, CI opens or updates a signed pull request on
+`docs/update-website` for review. Deployment does not wait for that pull request
+to merge.
