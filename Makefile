@@ -1,89 +1,65 @@
-PHP_VERSION ?=
-PHP_IMAGE_TAG = $(if $(PHP_VERSION),$(PHP_VERSION),dev)
-PROJECT_NAME=$(shell basename $(CURDIR))
-UID=$(shell id -u)
-GID=$(shell id -g)
-IMAGE="${PROJECT_NAME}:$(PHP_IMAGE_TAG)"
+PROJECT_NAME ?= $(notdir $(CURDIR))
+PHP_VERSION ?= $(if $(wildcard .php-version),$(shell cat .php-version))
+IMAGE := $(PROJECT_NAME):$(or $(PHP_VERSION),dev)
+RUN = docker run --rm --volume "$(CURDIR):/var/www/html"
+COMPOSER = $(RUN) "$(IMAGE)" composer
 
-.PHONY: help
+.PHONY: help setup build-php install shell test lint ci
 
-help:
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
+help: ## List available commands
+	@awk -F ':.*## ' '/^[a-z-]+:.*## / {printf "  %-26s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-setup: build-php install ## Initialize project
+setup: build-php ## Build the development image and install dependencies
+	@$(MAKE) --no-print-directory install
 
-build-php: ## Build PHP image from the Composer constraint, or PHP_VERSION override
+build-php: ## Select PHP from PHP_VERSION, .php-version or Composer
 	@set -eu; version="$(PHP_VERSION)"; \
 	if [ -z "$$version" ]; then \
-		workflow_ref=$$(grep -hE '^[[:space:]]*(-[[:space:]]*)?uses:' .github/workflows/*.y*ml | grep -oE 'hoverkraft-tech/ci-github-php/[^@[:space:]]+@[a-f0-9]{40}' | cut -d@ -f2 | sort -u); \
-		if [ "$${#workflow_ref}" -ne 40 ]; then \
-			echo 'Expected one consistent ci-github-php commit pin in .github/workflows.' >&2; exit 1; \
-		fi; \
-		resolver=$$(docker build --quiet "https://github.com/hoverkraft-tech/ci-github-php.git#$$workflow_ref:actions/get-php-versions"); \
-		version=$$(docker run --rm --volume "$(CURDIR):/project:ro" "$$resolver"); \
+		ref=$$(sed -nE 's|^ +uses: hoverkraft-tech/ci-github-php/\.github/workflows/continuous-integration\.yml@([0-9a-f]{40}).*|\1|p' .github/workflows/__checks.yml); \
+		[ "$${#ref}" -eq 40 ] || { echo "Expected a single pinned PHP CI workflow" >&2; exit 1; }; \
+		resolver=$$(docker build --quiet "https://github.com/hoverkraft-tech/ci-github-php.git#$$ref:actions/get-php-versions"); \
+		version=$$(docker run --rm --user "$$(id -u):$$(id -g)" --volume "$(CURDIR)/composer.json:/project/composer.json:ro" "$$resolver"); \
 	fi; \
-	echo "Build PHP $$version"; \
-	DOCKER_BUILDKIT=1 docker build -t "${IMAGE}" --build-arg "PHP_TAG=$$version-cli-trixie" --build-arg "UID=${UID}" --build-arg "GID=${GID}" .
+	echo "Building $(IMAGE) with PHP $$version"; \
+	docker build --tag "$(IMAGE)" --build-arg "PHP_TAG=$$version-cli-trixie" \
+		--build-arg "UID=$$(id -u)" --build-arg "GID=$$(id -g)" .
 
-install: ## Install PHP dependencies
-	rm -f composer.lock
-	@$(call run-php,composer install --no-progress --prefer-dist --optimize-autoloader)
-	rm -f tools/composer.lock
-	@$(call run-php,composer --working-dir=tools install --no-progress --prefer-dist --optimize-autoloader)
+install: ## Resolve dependencies for the selected PHP version
+	@$(COMPOSER) update --prefer-dist --no-progress --no-interaction
+	@$(COMPOSER) --working-dir=tools update --prefer-dist --no-progress --no-interaction
+	@$(COMPOSER) check-platform-reqs
 
-shell: ## Execute shell in current container
-	@$(call run-php,bash)
+shell: ## Open a shell in the development image
+	@$(RUN) -it "$(IMAGE)" bash
 
-test: ## Execute tests
-	@$(call run-php,composer test -- $(filter-out $@,$(MAKECMDGOALS)))
+test: ## Run PHPUnit (ARGS='--filter ...' selects tests)
+	@$(COMPOSER) test -- $(ARGS)
 
-test-ci: ## Execute tests and CI
-	@$(call run-php,composer test -- $(filter-out $@,$(MAKECMDGOALS)))
+ci: lint test ## Run the local PHP checks
 
-test-update: ## Execute tests and update snapshots
-	@$(call run-php,composer test:update-snapshot -- $(filter-out $@,$(MAKECMDGOALS)))
+.PHONY: lint-fix php-cs-fixer rector phpstan php-cs-fixer-fix rector-fix
 
-lint: ## Execute lint
-	$(MAKE) php-cs-fixer $(filter-out $@,$(MAKECMDGOALS))
-	$(MAKE) rector $(filter-out $@,$(MAKECMDGOALS))
-	$(MAKE) phpstan $(filter-out $@,$(MAKECMDGOALS))
+lint: php-cs-fixer rector phpstan ## Check code style, refactoring rules and types
 
-lint-fix: ## Execute lint fixing
-	$(MAKE) php-cs-fixer-fix $(filter-out $@,$(MAKECMDGOALS))
-	$(MAKE) rector-fix $(filter-out $@,$(MAKECMDGOALS))
+php-cs-fixer rector phpstan:
+	@$(COMPOSER) $@ -- $(ARGS)
 
-php-cs-fixer: ## Execute php-cs-fixer
-	@$(call run-php,composer php-cs-fixer -- $(filter-out $@,$(MAKECMDGOALS)))
+lint-fix: ## Apply PHP CS Fixer and Rector changes
+	@$(COMPOSER) php-cs-fixer:fix -- $(ARGS)
+	@$(COMPOSER) rector:fix -- $(ARGS)
 
-php-cs-fixer-fix: ## Execute php-cs-fixer fixing
-	@$(call run-php,composer php-cs-fixer:fix -- $(filter-out $@,$(MAKECMDGOALS)))	
+php-cs-fixer-fix rector-fix:
+	@$(COMPOSER) $(patsubst %-fix,%:fix,$@) -- $(ARGS)
 
-rector: ## Execute rector
-	@$(call run-php,composer rector -- $(filter-out $@,$(MAKECMDGOALS)))
+.PHONY: test-ci test-update generate-docs generate-snapshot generate-phpdoc
 
-rector-fix: ## Execute rector fixing
-	@$(call run-php,composer rector:fix -- $(filter-out $@,$(MAKECMDGOALS)))
+test-ci: test
 
-phpstan: ## Execute PHPStan
-	@$(call run-php,composer phpstan -- $(filter-out $@,$(MAKECMDGOALS)))
+test-update: ## Update PHPUnit snapshots
+	@$(COMPOSER) test:update-snapshot -- $(ARGS)
 
-ci: ## Execute CI scripts
-	$(MAKE) setup
-	@$(call run-php,composer ci -- $(filter-out $@,$(MAKECMDGOALS)))
-
-generate-docs: ## Generate documentation
-	@$(call run-php,composer generate-docs $(filter-out $@,$(MAKECMDGOALS)))
-
-generate-snapshot: ## Generate snapshot
-	@$(call run-php,composer generate-snapshot $(filter-out $@,$(MAKECMDGOALS)))
-
-## Run PHP for given version
-define run-php
-	@docker run -it --rm -v ${PWD}:${PWD} -w ${PWD} "${IMAGE}" $(1)
-endef
-
-#############################
-# Argument fix workaround
-#############################
-%:
-	@:
+generate-docs: ## Generate usage documentation
+generate-snapshot: ## Generate the snapshot
+generate-phpdoc: ## Generate the API reference
+generate-docs generate-snapshot generate-phpdoc:
+	@$(COMPOSER) $@ -- $(ARGS)
