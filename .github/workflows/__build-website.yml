@@ -119,11 +119,11 @@ jobs:
       - name: Merge generated documentation after review
         if: inputs.publish
         # FIXME: Pin the release that includes https://github.com/hoverkraft-tech/ci-github-common/pull/731
-        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@a1c58cece326b4afbf7605054bc132fc6f0effd4 # PR #731
+        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@9a182661b5327162d2d9744f0ebb61c59cc8cf3f # PR #731
         with:
           branch: docs/update-website
           merge-method: squash
-          auto-merge: "true"
+          bypass-branch-protection: "false"
           add-paths: |
             website/docs/phpdoc
             website/docs/usage
