@@ -30,7 +30,7 @@ jobs:
     uses: $/.github/workflows/__shared-ci.yml
     permissions:
       actions: read
-      contents: write
+      contents: read
       packages: read
       pull-requests: write
       code-quality: write

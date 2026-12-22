@@ -19,7 +19,7 @@ jobs:
     uses: $/.github/workflows/__shared-ci.yml
     permissions:
       actions: read
-      contents: write
+      contents: read
       packages: read
       pull-requests: write
       code-quality: write
@@ -35,12 +35,50 @@ jobs:
     needs: ci
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.url }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: docs-phpdoc
+          path: website/docs/phpdoc
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: documentation
+          path: website
+      - name: Create documentation bot token
+        id: docs-token
+        if: vars.CI_BOT_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.CI_BOT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CI_BOT_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-checks: read
+          permission-statuses: read
+      - name: Merge generated documentation
+        # FIXME: Pin the release that includes https://github.com/hoverkraft-tech/ci-github-common/pull/731
+        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@9f5deacf59fb5c58ddc5a507d68bdd8ce671fc48 # PR #731
+        with:
+          github-token: ${{ steps.docs-token.outputs.token || github.token }}
+          branch: docs/update-website
+          merge-method: squash
+          add-paths: |
+            website/docs/phpdoc
+            website/docs/usage
+            website/src/pages/index.mdx
+          title: "docs: update documentation"
+          body: |
+            The site build generated these pages from the README, usage examples and PHP source.
+          commit-message: "docs: update documentation"
       - id: deployment
         uses: hoverkraft-tech/ci-github-publish/actions/deploy/github-pages@6e5e8ea10078a0d4361e09c00b1490029b255c20 # 4.0.0
         with:

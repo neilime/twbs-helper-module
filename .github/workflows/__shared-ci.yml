@@ -18,11 +18,10 @@ jobs:
     uses: $/.github/workflows/__checks.yml
     permissions:
       actions: read
-      contents: write
+      contents: read
       packages: read
       security-events: write
       statuses: write
-      pull-requests: write
     with:
       publish: ${{ inputs.publish }}
 

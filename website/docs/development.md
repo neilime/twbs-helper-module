@@ -74,8 +74,22 @@ On `main`, CI builds the site from the generated home page, usage examples and
 PHP API reference. If these files are unchanged, GitHub Pages deploys the build
 after CI passes.
 
-When the files change, CI opens or updates a signed pull request on
-`docs/update-website`. Review the changes so GitHub can squash and merge them.
-Pages waits for the merge and all CI checks. If the merge is still pending after
-30 minutes, CI fails and the published site stays unchanged. After the pull
-request merges, run the main CI workflow again if deployment is still pending.
+When the files change, the documentation bot opens or updates a signed pull
+request on `docs/update-website` and requests a squash merge without manual
+approval. Pages waits for the confirmed merge. If GitHub denies the merge or
+the 30-minute wait expires, the published site stays unchanged.
+
+### Configure the documentation bot
+
+1. Install a GitHub App on this repository. Grant it write access to contents
+   and pull requests and read access to checks and commit statuses.
+2. Put the approval and code owner requirements for `main` in a dedicated
+   [review ruleset](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository#granting-bypass-permissions-for-your-branch-or-tag-ruleset).
+   Grant only this app a bypass for pull requests. Verify that the ruleset
+   enforces reviews before removing the duplicate review requirement from
+   classic branch protection. Keep signature and check requirements separate.
+3. In the `github-pages` environment, set the `CI_BOT_APP_CLIENT_ID` variable
+   and `CI_BOT_APP_PRIVATE_KEY` secret. Restrict the environment to `main`.
+
+Without the app, the workflow can publish an unchanged site. Its built-in
+token cannot write documentation changes to the repository.
