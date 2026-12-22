@@ -55,6 +55,10 @@
     "@docusaurus/bundler": {
       "serialize-javascript": "^7.1.4"
     },
+    "cheerio@1.0.0-rc.12": {
+      "parse5": "^8.1.1",
+      "parse5-htmlparser2-tree-adapter": "^8.0.2"
+    },
     "css-what@6": "^8.1.0",
     "sockjs": {
       "uuid": "^11.1.1",

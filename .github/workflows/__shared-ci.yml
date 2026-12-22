@@ -29,7 +29,7 @@ jobs:
   reports:
     if: always()
     needs: checks
-    uses: hoverkraft-tech/ci-github-common/.github/workflows/publish-ci-reports.yml@8a59f38999bcf4993b2edcaa43522d5d3d39078f # 7.0.2
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/publish-ci-reports.yml@8236de65f1b3ceab260e7f5fd6bcab99c25940f0 # 8.0.2
     permissions:
       actions: read
       contents: read
@@ -48,7 +48,7 @@ jobs:
     name: CI complete
     if: always()
     needs: [checks, reports]
-    uses: hoverkraft-tech/ci-github-common/.github/workflows/check-jobs.yml@8a59f38999bcf4993b2edcaa43522d5d3d39078f # 7.0.2
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/check-jobs.yml@8236de65f1b3ceab260e7f5fd6bcab99c25940f0 # 8.0.2
     permissions: {}
     with:
       job-results: ${{ toJSON(needs) }}
