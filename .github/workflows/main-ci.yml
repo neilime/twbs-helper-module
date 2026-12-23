@@ -54,8 +54,7 @@ jobs:
           name: documentation
           path: website
       - name: Merge generated documentation
-        # FIXME: Pin the release that includes https://github.com/hoverkraft-tech/ci-github-common/pull/731
-        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@bbb7c529bec44ff55c3355f24e0d9623c0dfe508 # PR #731
+        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@5a2aa09e1eb17b18a932d2a88625e87e0c966f4b # 8.1.0
         with:
           github-app-client-id: ${{ vars.CI_BOT_APP_CLIENT_ID }}
           github-app-key: ${{ secrets.CI_BOT_APP_PRIVATE_KEY }}
@@ -66,6 +65,8 @@ jobs:
             website/docs/usage
             website/src/pages/index.mdx
           title: "docs: update documentation"
+          body: "Refresh the generated website files from ${{ github.sha }}."
+          commit-message: "docs: regenerate the home page, usage examples and PHP reference"
       - id: deployment
         uses: hoverkraft-tech/ci-github-publish/actions/deploy/github-pages@6e5e8ea10078a0d4361e09c00b1490029b255c20 # 4.0.0
         with:
