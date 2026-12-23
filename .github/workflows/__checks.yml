@@ -1,10 +1,6 @@
 name: Internal - CI checks
 on:
   workflow_call:
-    inputs:
-      publish:
-        default: false
-        type: boolean
     outputs:
       job-results:
         description: Results of all checks for reporting and the final CI gate.
@@ -44,5 +40,3 @@ jobs:
     uses: $/.github/workflows/__build-website.yml
     permissions:
       contents: read
-    with:
-      publish: ${{ inputs.publish }}
