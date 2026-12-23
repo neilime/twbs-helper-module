@@ -59,7 +59,9 @@
       "parse5": "^8.1.1",
       "parse5-htmlparser2-tree-adapter": "^8.0.2"
     },
+    "css-select@<7": "^7.0.0",
     "css-what@6": "^8.1.0",
+    "domutils@<4.1.0": "^4.1.2",
     "sockjs": {
       "uuid": "^11.1.1",
       "websocket-driver": "^0.8.3"

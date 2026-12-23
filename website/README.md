@@ -1,6 +1,7 @@
 # Documentation site
 
-This site is built with [Docusaurus 3](https://docusaurus.io/), using the current `faster` build pipeline and v4 migration flags enabled in the site config.
+This site uses [Docusaurus 3](https://docusaurus.io/) with the `faster` build
+pipeline and v4 migration flags.
 
 ## Installation
 
@@ -32,8 +33,7 @@ This generates the static site in the `build` directory.
 
 ## Deployment
 
-```bash
-GIT_USER=<your-github-username> USE_SSH=true npm run deploy
-```
-
-If you publish to GitHub Pages, this builds the site and pushes it to the `gh-pages` branch.
+The [main workflow](../.github/workflows/main-ci.yml) deploys the site to
+GitHub Pages after CI passes and any generated documentation changes have
+merged. See [Publishing the site](docs/development.md#publishing-the-site)
+for the bot setup.
