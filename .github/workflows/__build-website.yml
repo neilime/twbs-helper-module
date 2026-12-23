@@ -1,9 +1,5 @@
 on:
   workflow_call:
-    inputs:
-      publish:
-        default: false
-        type: boolean
     outputs:
       artifact-id:
         description: The uploaded website build artifact ID
@@ -129,7 +125,6 @@ jobs:
 
             core.setOutput("path", fullpath);
       - name: 📦 Upload website build artifact
-        if: inputs.publish
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: upload-artifact
         with:
