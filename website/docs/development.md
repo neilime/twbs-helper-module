@@ -74,26 +74,24 @@ On `main`, CI builds the site from the generated home page, usage examples and
 PHP API reference. If these files are unchanged, GitHub Pages deploys the build
 after CI passes.
 
-When the files change, the documentation bot opens or updates a signed pull
-request on `docs/update-website` and requests a squash merge without manual
-approval. Pages waits for the confirmed merge. If GitHub denies the merge or
-the 30-minute wait expires, the published site stays unchanged.
+When the files change, the bot signs the commit, opens or updates the pull
+request from `docs/update-website` and immediately requests a squash merge.
+Pages deploys only after GitHub confirms the merge. If GitHub blocks the
+merge, the job fails and the published site stays unchanged.
 
 ### Configure the documentation bot
 
-1. Install a private GitHub App on this repository. Grant it write access to
-   contents and pull requests and read access to checks and commit statuses.
+1. Add this repository to the selected repositories for the private
+   `neilime-ci` GitHub App. It needs write access to contents and pull requests.
 2. In the `github-pages` environment, set the `CI_BOT_APP_CLIENT_ID` variable
    and `CI_BOT_APP_PRIVATE_KEY` secret together. Restrict the environment to
    `main`. The shared action creates a short-lived token for this repository.
-3. Create a [review ruleset](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository#granting-bypass-permissions-for-your-branch-or-tag-ruleset)
-   for `main` with one required approval and code owner reviews.
-4. Give the app **For pull requests only** bypass access. If the owner is the
-   only maintainer, give **Repository admin** the same access. Authors cannot
-   approve their own pull requests.
-5. Activate the ruleset and verify it before removing the duplicate approval
-   and code owner requirements from classic branch protection. Keep the pull
-   request, signature, check and conversation resolution rules separate.
+3. Give the app **For pull requests only** bypass access on a dedicated
+   [review ruleset](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository#granting-bypass-permissions-for-your-branch-or-tag-ruleset)
+   for `main`. Keep the pull request requirement, signed commits, CodeQL,
+   code quality and conversation resolution outside the app's bypass.
+4. Verify the review rules and maintainer access on both `main` and `4.x`
+   before removing duplicate approval requirements from their shared ruleset.
 
 Without the app, the workflow can publish an unchanged site. Its built-in
 token cannot write documentation changes to the repository.
