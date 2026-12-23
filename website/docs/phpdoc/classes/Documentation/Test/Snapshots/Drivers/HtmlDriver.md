@@ -23,18 +23,10 @@ public serialize(mixed $data): string
 
 ***
 
-### extension
-
-```php
-public extension(): string
-```
-
-***
-
 ### match
 
 ```php
-public match(mixed $expected, mixed $actual): mixed
+public match(mixed $expected, mixed $actual): void
 ```
 
 **Parameters:**
@@ -43,5 +35,13 @@ public match(mixed $expected, mixed $actual): mixed
 |-------------|-----------|-------------|
 | `$expected` | **mixed** |             |
 | `$actual`   | **mixed** |             |
+
+***
+
+### extension
+
+```php
+public extension(): string
+```
 
 ***

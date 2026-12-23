@@ -28,7 +28,7 @@ public __invoke(string $imageSrc, string $caption = '', array $attributes = [], 
 | `$attributes`                | **array**  | Html attributes of the "&lt;figure&gt;" element. Default : empty               |
 | `$imageOptionsAndAttributes` | **array**  | \TwbsHelper\View\Helper\Image options and attributes. Default : empty    |
 | `$captionAttributes`         | **array**  | Html attributes of the "&lt;figcaption&gt;" (caption) element. Default : empty |
-| `$escape`                    | **bool**   | True espace html caption '$caption'. Default True                        |
+| `$escape`                    | **bool**   | Escape HTML in $caption. Defaults to true.                               |
 
 **Return Value:**
 

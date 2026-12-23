@@ -45,12 +45,12 @@ public __invoke(string $tag, iterable $attributes = [], string $content = null, 
 
 **Parameters:**
 
-| Parameter     | Type         | Description                                       |
-|---------------|--------------|---------------------------------------------------|
-| `$tag`        | **string**   | The tag of the element                            |
-| `$attributes` | **iterable** | Html attributes of the element                    |
-| `$content`    | **string**   | The content of the alert                          |
-| `$escape`     | **bool**     | True espace html content '$content'. Default True |
+| Parameter     | Type         | Description                                |
+|---------------|--------------|--------------------------------------------|
+| `$tag`        | **string**   | The tag of the element                     |
+| `$attributes` | **iterable** | Html attributes of the element             |
+| `$content`    | **string**   | The content of the alert                   |
+| `$escape`     | **bool**     | Escape HTML in $content. Defaults to true. |
 
 **Return Value:**
 

@@ -172,7 +172,7 @@ public getHtmlClassHelper(): null|\TwbsHelper\View\Helper\HtmlAttributes\HtmlCla
 
 ### getClassesFromOption
 
-Retrieve the expected html classes releated to the given option
+Retrieve the expected HTML classes related to the given option
 
 ```php
 public getClassesFromOption(mixed $options): array

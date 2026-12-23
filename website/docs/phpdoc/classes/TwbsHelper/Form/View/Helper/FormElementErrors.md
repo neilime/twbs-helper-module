@@ -2,8 +2,6 @@
 title: "FormElementErrors"
 ---
 
-FormElementErrors
-
 ***
 
 * Full name: `\TwbsHelper\Form\View\Helper\FormElementErrors`
@@ -14,7 +12,7 @@ FormElementErrors
 ### messageCloseString
 
 ```php
-protected string $messageCloseString
+protected $messageCloseString
 ```
 
 ***
@@ -38,7 +36,7 @@ protected $messageSeparatorString
 ### attributes
 
 ```php
-protected array $attributes
+protected $attributes
 ```
 
 ***

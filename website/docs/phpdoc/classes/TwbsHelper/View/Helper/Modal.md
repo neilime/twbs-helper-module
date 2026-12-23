@@ -46,15 +46,15 @@ public __invoke(string|array $content, array $optionsAndAttributes = [], bool $e
 
 **Parameters:**
 
-| Parameter               | Type              | Description                                       |
-|-------------------------|-------------------|---------------------------------------------------|
-| `$content`              | **string\|array** | The content of the alert                          |
-| `$optionsAndAttributes` | **array**         | Options & Html attributes                         |
-| `$escape`               | **bool**          | True espace html content '$content'. Default True |
+| Parameter               | Type              | Description                                |
+|-------------------------|-------------------|--------------------------------------------|
+| `$content`              | **string\|array** | The content of the alert                   |
+| `$optionsAndAttributes` | **array**         | Options & Html attributes                  |
+| `$escape`               | **bool**          | Escape HTML in $content. Defaults to true. |
 
 **Return Value:**
 
-The jumbotron XHTML.
+The modal XHTML.
 
 ***
 

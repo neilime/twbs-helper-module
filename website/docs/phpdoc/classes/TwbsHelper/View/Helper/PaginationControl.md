@@ -19,10 +19,8 @@ Helper for rendering pagination
 
 ### defaultViewPartial
 
-Default view partial
-
 ```php
-protected static string|array $defaultViewPartial
+protected static $defaultViewPartial
 ```
 
 * This property is **static**.

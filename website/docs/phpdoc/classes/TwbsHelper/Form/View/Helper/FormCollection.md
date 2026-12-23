@@ -2,8 +2,6 @@
 title: "FormCollection"
 ---
 
-FormCollection
-
 ***
 
 * Full name: `\TwbsHelper\Form\View\Helper\FormCollection`
@@ -41,23 +39,17 @@ protected $options
 
 ### wrapper
 
-This is the default wrapper that the collection is wrapped into
-
 ```php
-protected string $wrapper
+protected $wrapper
 ```
 
 ***
 
 ### validTagAttributes
 
-Attributes valid for the tag represented by this helper
-
 ```php
-protected array $validTagAttributes
+protected $validTagAttributes
 ```
-
-This should be overridden in extending classes
 
 ***
 

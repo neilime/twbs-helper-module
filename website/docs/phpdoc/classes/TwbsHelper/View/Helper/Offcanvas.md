@@ -52,11 +52,11 @@ public __invoke(string $content, iterable $optionsAndAttributes = [], bool $esca
 
 **Parameters:**
 
-| Parameter               | Type         | Description                                       |
-|-------------------------|--------------|---------------------------------------------------|
-| `$content`              | **string**   | The content of the offcanvas body                 |
-| `$optionsAndAttributes` | **iterable** | Html attributes of the offcanvas "container"      |
-| `$escape`               | **bool**     | True espace html content '$content'. Default True |
+| Parameter               | Type         | Description                                  |
+|-------------------------|--------------|----------------------------------------------|
+| `$content`              | **string**   | The content of the offcanvas body            |
+| `$optionsAndAttributes` | **iterable** | Html attributes of the offcanvas "container" |
+| `$escape`               | **bool**     | Escape HTML in $content. Defaults to true.   |
 
 **Return Value:**
 

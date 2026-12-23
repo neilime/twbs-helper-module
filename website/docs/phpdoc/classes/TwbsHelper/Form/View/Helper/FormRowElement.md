@@ -11,10 +11,8 @@ title: "FormRowElement"
 
 ### inputErrorClass
 
-The class that is added to element that have errors
-
 ```php
-protected string $inputErrorClass
+protected $inputErrorClass
 ```
 
 ***

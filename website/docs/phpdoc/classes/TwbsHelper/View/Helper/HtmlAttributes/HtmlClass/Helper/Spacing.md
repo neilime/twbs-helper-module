@@ -68,7 +68,7 @@ protected static $allowedSizes
 
 ### getClassesFromOption
 
-Retrieve the expected html classes releated to the given option
+Retrieve the expected HTML classes related to the given option
 
 ```php
 public getClassesFromOption(mixed $options): array

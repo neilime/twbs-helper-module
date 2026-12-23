@@ -50,7 +50,7 @@ public __invoke(string $imageSrc, iterable $optionsAndAttributes = [], bool $esc
 - boolean rounded: rounded image
 - boolean figure: figure image
 - [srcset =&gt; type] sources: list of sources for &lt;picture element&gt; |
-| `$escape`               | **bool**     | True espace html content '$content'. Default True                                                                                                                                                                                                                             |
+| `$escape`               | **bool**     | Escape HTML in $content. Defaults to true.                                                                                                                                                                                                                                    |
 
 **Return Value:**
 
