@@ -70,8 +70,8 @@ make ci
 
 ## Publishing the site
 
-Every successful website build uploads the site as a workflow artifact.
-Download it from the CI run to review the site before merging a pull request.
+Each successful build uploads the site as a workflow artifact. Download it
+from the CI run to review the generated pages before merging a pull request.
 
 Only `main` deploys to GitHub Pages. If the generated home page, usage examples
 and PHP API reference are unchanged, deployment starts as soon as CI passes.
