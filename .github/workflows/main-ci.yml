@@ -53,22 +53,12 @@ jobs:
         with:
           name: documentation
           path: website
-      - name: Create documentation bot token
-        id: docs-token
-        if: vars.CI_BOT_APP_CLIENT_ID != ''
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-        with:
-          client-id: ${{ vars.CI_BOT_APP_CLIENT_ID }}
-          private-key: ${{ secrets.CI_BOT_APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-          permission-checks: read
-          permission-statuses: read
       - name: Merge generated documentation
         # FIXME: Pin the release that includes https://github.com/hoverkraft-tech/ci-github-common/pull/731
-        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@9f5deacf59fb5c58ddc5a507d68bdd8ce671fc48 # PR #731
+        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@bbb7c529bec44ff55c3355f24e0d9623c0dfe508 # PR #731
         with:
-          github-token: ${{ steps.docs-token.outputs.token || github.token }}
+          github-app-client-id: ${{ vars.CI_BOT_APP_CLIENT_ID }}
+          github-app-key: ${{ secrets.CI_BOT_APP_PRIVATE_KEY }}
           branch: docs/update-website
           merge-method: squash
           add-paths: |
@@ -76,9 +66,6 @@ jobs:
             website/docs/usage
             website/src/pages/index.mdx
           title: "docs: update documentation"
-          body: |
-            The site build generated these pages from the README, usage examples and PHP source.
-          commit-message: "docs: update documentation"
       - id: deployment
         uses: hoverkraft-tech/ci-github-publish/actions/deploy/github-pages@6e5e8ea10078a0d4361e09c00b1490029b255c20 # 4.0.0
         with:
