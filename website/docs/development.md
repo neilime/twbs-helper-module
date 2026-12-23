@@ -86,11 +86,14 @@ the 30-minute wait expires, the published site stays unchanged.
 2. In the `github-pages` environment, set the `CI_BOT_APP_CLIENT_ID` variable
    and `CI_BOT_APP_PRIVATE_KEY` secret together. Restrict the environment to
    `main`. The shared action creates a short-lived token for this repository.
-3. Put the approval and code owner requirements for `main` in a dedicated
-   [review ruleset](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository#granting-bypass-permissions-for-your-branch-or-tag-ruleset).
-   Add the app to the bypass list with **For pull requests only**. Verify that
-   the ruleset enforces reviews before removing the duplicate review requirement
-   from classic branch protection. Keep signatures and checks separate.
+3. Create a [review ruleset](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository#granting-bypass-permissions-for-your-branch-or-tag-ruleset)
+   for `main` with one required approval and code owner reviews.
+4. Give the app **For pull requests only** bypass access. If the owner is the
+   only maintainer, give **Repository admin** the same access. Authors cannot
+   approve their own pull requests.
+5. Activate the ruleset and verify it before removing the duplicate approval
+   and code owner requirements from classic branch protection. Keep the pull
+   request, signature, check and conversation resolution rules separate.
 
 Without the app, the workflow can publish an unchanged site. Its built-in
 token cannot write documentation changes to the repository.
