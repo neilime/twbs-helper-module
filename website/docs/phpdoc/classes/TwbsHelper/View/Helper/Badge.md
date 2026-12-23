@@ -44,7 +44,7 @@ public __invoke(string $content, string|array $optionsAndAttributes = [], bool $
 |-------------------------|-------------------|-----------------------------------------------------|
 | `$content`              | **string**        | The content of the badge                            |
 | `$optionsAndAttributes` | **string\|array** | options and Html attributes of the "&lt;span&gt;" element |
-| `$escape`               | **bool**          | True espace html content '$content'. Default True   |
+| `$escape`               | **bool**          | Escape HTML in $content. Defaults to true.          |
 
 **Return Value:**
 

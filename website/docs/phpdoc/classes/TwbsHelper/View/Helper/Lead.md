@@ -21,11 +21,11 @@ public __invoke(string $content, iterable $attributes = [], bool $escape = true)
 
 **Parameters:**
 
-| Parameter     | Type         | Description                                       |
-|---------------|--------------|---------------------------------------------------|
-| `$content`    | **string**   | The content of the lead                           |
-| `$attributes` | **iterable** | Html attributes of the "&lt;abbr&gt;" element           |
-| `$escape`     | **bool**     | True espace html content '$content'. Default True |
+| Parameter     | Type         | Description                                |
+|---------------|--------------|--------------------------------------------|
+| `$content`    | **string**   | The content of the lead                    |
+| `$attributes` | **iterable** | Html attributes of the "&lt;abbr&gt;" element    |
+| `$escape`     | **bool**     | Escape HTML in $content. Defaults to true. |
 
 **Return Value:**
 

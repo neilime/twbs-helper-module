@@ -41,7 +41,7 @@ public __invoke(string $content, string $footer = '', array $attributes = [], ar
 | `$contentAttributes` | **array**    | Html attributes of the "&lt;p&gt;" (content) element. Default : empty     |
 | `$footerAttributes`  | **array**    | Html attributes of the "&lt;footer&gt;" (footer) element. Default : empty |
 | `$figureAttributes`  | **iterable** |                                                                     |
-| `$escape`            | **bool**     | True espace html content '$content'. Default True                   |
+| `$escape`            | **bool**     | Escape HTML in $content. Defaults to true.                          |
 
 **Return Value:**
 

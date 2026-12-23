@@ -54,7 +54,7 @@ public __invoke(array $slides, array $optionsAndAttributes = [], bool $escape = 
 |-------------------------|-----------|----------------------------------------|
 | `$slides`               | **array** | The slides of the carousel             |
 | `$optionsAndAttributes` | **array** | Html attributes of the "&lt;div&gt;" element |
-| `$escape`               | **bool**  | True espace html content. Default True |
+| `$escape`               | **bool**  | Escape HTML content. Defaults to true. |
 
 **Return Value:**
 

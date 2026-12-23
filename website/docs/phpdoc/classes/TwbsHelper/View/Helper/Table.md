@@ -49,7 +49,7 @@ public __invoke(array $rows, array $attributes = [], bool $escape = true): strin
 | `$rows`       | **array** | table rows                                                |
 | `$attributes` | **array** | html attributes of the "&lt;table&gt;" element.
 Default : empty |
-| `$escape`     | **bool**  | true espace html content of cells. Default True           |
+| `$escape`     | **bool**  | Escape HTML in cells. Defaults to true.                   |
 
 **Return Value:**
 
@@ -71,10 +71,10 @@ protected renderTableRows(array $rows, bool $escape = true): string
 
 **Parameters:**
 
-| Parameter | Type      | Description                                     |
-|-----------|-----------|-------------------------------------------------|
-| `$rows`   | **array** | the array of rows.                              |
-| `$escape` | **bool**  | true espace html content of cells. Default True |
+| Parameter | Type      | Description                             |
+|-----------|-----------|-----------------------------------------|
+| `$rows`   | **array** | the array of rows.                      |
+| `$escape` | **bool**  | Escape HTML in cells. Defaults to true. |
 
 **Return Value:**
 
@@ -116,7 +116,7 @@ protected renderTableGroupRows(string $groupType, array $groupRows, bool $escape
 | `$groupType` | **string** | the row group type to be rendered.
 Can be TABLE_HEAD, TABLE_BODY or TABLE_FOOTER |
 | `$groupRows` | **array**  | the rows to be rendered                                                          |
-| `$escape`    | **bool**   | true espace html content of cells. Default True                                  |
+| `$escape`    | **bool**   | Escape HTML in cells. Defaults to true.                                          |
 
 **Return Value:**
 
@@ -138,12 +138,12 @@ protected renderTableRow(array $row, string $defaultCellType = null, bool $escap
 
 **Parameters:**
 
-| Parameter          | Type       | Description                                     |
-|--------------------|------------|-------------------------------------------------|
-| `$row`             | **array**  | the array of cells.                             |
+| Parameter          | Type       | Description                                    |
+|--------------------|------------|------------------------------------------------|
+| `$row`             | **array**  | the array of cells.                            |
 | `$defaultCellType` | **string** | the default cell element
-(th or td) to be used  |
-| `$escape`          | **bool**   | true espace html content of cells. Default True |
+(th or td) to be used |
+| `$escape`          | **bool**   | Escape HTML in cells. Defaults to true.        |
 
 **Return Value:**
 
@@ -167,7 +167,7 @@ public renderTableCell(int|float|string|bool|array $cell, string|null $defaultCe
 | `$defaultCellType` | **string\|null**                    | the default cell element
 (th or td) to be used      |
 | `$isFirstCol`      | **bool**                            | weither the given cell is the first cell in the row |
-| `$escape`          | **bool**                            | true espace html content of cells. Default True     |
+| `$escape`          | **bool**                            | Escape HTML in cells. Defaults to true.             |
 
 **Return Value:**
 

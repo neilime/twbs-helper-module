@@ -33,11 +33,11 @@ public __invoke(string $content, string|array $optionsAndAttributes = null, bool
 
 **Parameters:**
 
-| Parameter               | Type              | Description                                       |
-|-------------------------|-------------------|---------------------------------------------------|
-| `$content`              | **string**        | The content of the alert                          |
-| `$optionsAndAttributes` | **string\|array** | Html attributes of the "&lt;div&gt;" element            |
-| `$escape`               | **bool**          | True espace html content '$content'. Default True |
+| Parameter               | Type              | Description                                |
+|-------------------------|-------------------|--------------------------------------------|
+| `$content`              | **string**        | The content of the alert                   |
+| `$optionsAndAttributes` | **string\|array** | Html attributes of the "&lt;div&gt;" element     |
+| `$escape`               | **bool**          | Escape HTML in $content. Defaults to true. |
 
 **Return Value:**
 

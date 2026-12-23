@@ -61,7 +61,7 @@ public __invoke(int|iterable $optionsAndAttributes = [], bool $escape = true): s
 | Parameter               | Type              | Description                                         |
 |-------------------------|-------------------|-----------------------------------------------------|
 | `$optionsAndAttributes` | **int\|iterable** | options and Html attributes of the "&lt;span&gt;" element |
-| `$escape`               | **bool**          | True espace html content '$content'. Default True   |
+| `$escape`               | **bool**          | Escape HTML in $content. Defaults to true.          |
 
 **Return Value:**
 

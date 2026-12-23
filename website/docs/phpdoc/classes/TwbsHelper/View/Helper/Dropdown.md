@@ -77,14 +77,14 @@ public render(\Laminas\Form\ElementInterface|iterable $dropdown, bool $escape = 
 ### createDropdown
 
 ```php
-protected createDropdown(\Laminas\Form\ElementInterface|iterable $dropdown): \Laminas\Form\ElementInterface
+protected createDropdown(mixed $dropdown): \Laminas\Form\ElementInterface
 ```
 
 **Parameters:**
 
-| Parameter   | Type                                         | Description |
-|-------------|----------------------------------------------|-------------|
-| `$dropdown` | **\Laminas\Form\ElementInterface\|iterable** |             |
+| Parameter   | Type      | Description |
+|-------------|-----------|-------------|
+| `$dropdown` | **mixed** |             |
 
 ***
 

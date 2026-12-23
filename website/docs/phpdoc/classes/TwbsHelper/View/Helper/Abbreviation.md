@@ -28,7 +28,7 @@ public __invoke(string $content, string $title = '', bool $initialism = false, a
 | `$initialism` | **bool**   | True set the class 'initialism' to an abbreviation for a slightly smaller font-size.
 Default : false |
 | `$attributes` | **array**  | Html attributes of the "&lt;abbr&gt;" element                                                              |
-| `$escape`     | **bool**   | True espace html content '$content'. Default True                                                    |
+| `$escape`     | **bool**   | Escape HTML in $content. Defaults to true.                                                           |
 
 **Return Value:**
 

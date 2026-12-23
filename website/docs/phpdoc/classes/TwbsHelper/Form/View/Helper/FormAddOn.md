@@ -26,6 +26,20 @@ protected \Laminas\Form\Factory|null $formFactory
 
 ## Methods
 
+### normalizeAddOnOptions
+
+```php
+private normalizeAddOnOptions(array|\Laminas\Form\ElementInterface|string $addOnOptions): array
+```
+
+**Parameters:**
+
+| Parameter       | Type                                              | Description |
+|-----------------|---------------------------------------------------|-------------|
+| `$addOnOptions` | **array\|\Laminas\Form\ElementInterface\|string** |             |
+
+***
+
 ### __invoke
 
 ```php

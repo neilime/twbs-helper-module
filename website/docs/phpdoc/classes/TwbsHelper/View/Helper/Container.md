@@ -21,12 +21,12 @@ public __invoke(string $content, bool|string $container = true, iterable $attrib
 
 **Parameters:**
 
-| Parameter     | Type             | Description                                       |
-|---------------|------------------|---------------------------------------------------|
-| `$content`    | **string**       | The content of the abbreviation                   |
-| `$container`  | **bool\|string** | The type of container                             |
-| `$attributes` | **iterable**     | Html attributes of the "&lt;abbr&gt;" element           |
-| `$escape`     | **bool**         | True espace html content '$content'. Default True |
+| Parameter     | Type             | Description                                |
+|---------------|------------------|--------------------------------------------|
+| `$content`    | **string**       | The content of the abbreviation            |
+| `$container`  | **bool\|string** | The type of container                      |
+| `$attributes` | **iterable**     | Html attributes of the "&lt;abbr&gt;" element    |
+| `$escape`     | **bool**         | Escape HTML in $content. Defaults to true. |
 
 **Return Value:**
 
