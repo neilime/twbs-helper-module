@@ -52,7 +52,7 @@ jobs:
           name: documentation
           path: website
       - name: Merge generated documentation
-        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@5a2aa09e1eb17b18a932d2a88625e87e0c966f4b # 8.1.0
+        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@a5818491c7501e5e7c8880ddeaf2722ee6d047c0 # 8.1.2
         with:
           github-app-client-id: ${{ vars.CI_BOT_APP_CLIENT_ID }}
           github-app-key: ${{ secrets.CI_BOT_APP_PRIVATE_KEY }}
